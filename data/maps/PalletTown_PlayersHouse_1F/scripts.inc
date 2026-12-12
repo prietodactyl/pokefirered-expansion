@@ -52,3 +52,79 @@ PalletTown_PlayersHouse_1F_EventScript_TVScreenMale::
 PalletTown_PlayersHouse_1F_EventScript_TVScreenFemale::
 	msgbox PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad
 	return
+
+// Mom gives Running Shoes when you first come downstairs
+PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes::
+	lockall
+	goto_if_set FLAG_SYS_B_DASH, PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_Done
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	compare VAR_TEMP_0, 9
+	goto_if_eq PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_MomFaceUp
+	applymovement LOCALID_MOM, PalletTown_PlayersHouse_1F_Movement_MomFaceRight
+	goto PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_FirstLine
+PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_MomFaceUp:
+	applymovement LOCALID_MOM, PalletTown_PlayersHouse_1F_Movement_MomFaceUp
+PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_FirstLine:
+	waitmovement 0
+	msgbox PalletTown_PlayersHouse_1F_Text_MomFirstLine
+	closemessage
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	compare VAR_TEMP_0, 9
+	goto_if_eq PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_PlayerAt92
+	applymovement LOCALID_PLAYER, PalletTown_PlayersHouse_1F_Movement_PlayerFaceLeft
+	applymovement LOCALID_MOM, PalletTown_PlayersHouse_1F_Movement_MomApproachFaceRight
+	goto PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_Continue
+PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_PlayerAt92:
+	applymovement LOCALID_PLAYER, PalletTown_PlayersHouse_1F_Movement_PlayerFaceDown
+	applymovement LOCALID_MOM, PalletTown_PlayersHouse_1F_Movement_MomApproachFaceUp
+PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_Continue:
+	waitmovement 0
+	msgbox PalletTown_PlayersHouse_1F_Text_MomGiveRunningShoes
+	closemessage
+	playfanfare MUS_OBTAIN_KEY_ITEM
+	message PalletTown_PlayersHouse_1F_Text_ReceivedRunningShoes
+	waitmessage
+	waitfanfare
+	setflag FLAG_SYS_B_DASH
+	msgbox PalletTown_PlayersHouse_1F_Text_MomExplainRunningShoes
+	closemessage
+	applymovement LOCALID_MOM, PalletTown_PlayersHouse_1F_Movement_MomReturn
+	waitmovement 0
+PalletTown_PlayersHouse_1F_EventScript_MomGiveRunningShoes_Done:
+	releaseall
+	end
+
+PalletTown_PlayersHouse_1F_Movement_MomFaceUp:
+	face_up
+	step_end
+
+PalletTown_PlayersHouse_1F_Movement_MomFaceRight:
+	face_right
+	step_end
+
+PalletTown_PlayersHouse_1F_Movement_PlayerFaceDown:
+	face_down
+	step_end
+
+PalletTown_PlayersHouse_1F_Movement_PlayerFaceLeft:
+	face_left
+	step_end
+
+PalletTown_PlayersHouse_1F_Movement_MomApproachFaceUp:
+	walk_right
+	walk_up
+	face_up
+	step_end
+
+PalletTown_PlayersHouse_1F_Movement_MomApproachFaceRight:
+	walk_up
+	walk_right
+	face_right
+	step_end
+
+PalletTown_PlayersHouse_1F_Movement_MomReturn:
+	walk_down
+	walk_left
+	face_left
+	step_end
+

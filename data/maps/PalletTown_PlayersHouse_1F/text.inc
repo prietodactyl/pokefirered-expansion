@@ -36,3 +36,19 @@ PalletTown_PlayersHouse_1F_Text_MovieOnTVGirlOnBrickRoad::
 PalletTown_PlayersHouse_1F_Text_OopsWrongSide::
     .string "Oops, wrong side…$"
 
+PalletTown_PlayersHouse_1F_Text_MomFirstLine:
+	.string "Mom: Oh! You're finally up!$"
+
+PalletTown_PlayersHouse_1F_Text_MomGiveRunningShoes:
+	.string "Mom: Here, I got you these\n"
+	.string "for your journey.$"
+
+PalletTown_PlayersHouse_1F_Text_ReceivedRunningShoes:
+	.string "{PLAYER} received\n"
+	.string "the Running Shoes!$"
+
+PalletTown_PlayersHouse_1F_Text_MomExplainRunningShoes:
+	.string "Mom: With those, you can run\n"
+	.string "by holding B!\p"
+	.string "Be careful out there, okay?$"
+
