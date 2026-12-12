@@ -953,7 +953,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Horn Drill"),
         .description = COMPOUND_STRING(
-            "A one-hit KO\nattack that "
+            "A one-hit Ko\nattack that "
             "uses a\nhorn like a drill."),
         .effect = EFFECT_OHKO,
         .power = 1,
@@ -2474,7 +2474,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Fissure"),
         .description = COMPOUND_STRING(
-            "A one-hit KO move\nthat "
+            "A one-hit Ko move\nthat "
             "drops the foe\nin a fissure."),
         .effect = EFFECT_OHKO,
         .power = 1,

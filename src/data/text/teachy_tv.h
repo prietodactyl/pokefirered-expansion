@@ -1,17 +1,17 @@
 static const u8 sTeachyTvString_TeachBattle[] = _("Teach me how to battle.");
 static const u8 sTeachyTvString_StatusProblems[] = _("What are status problems?");
 static const u8 sTeachyTvString_TypeMatchups[] = _("What are type matchups?");
-static const u8 sTeachyTvString_CatchPkmn[] = _("I want to catch POKéMON.");
+static const u8 sTeachyTvString_CatchPkmn[] = _("I want to catch Pokémon.");
 
 static const u8 sTeachyTvText_PokedudeSaysHello[] = _(
-    "Hey, all you TRAINERS out there!\n"
+    "Hey, all you Trainers out there!\n"
     "HELLO, TRAINERS!\p"
     "……… ……… ………\p"
     "Come on, let me hear you!\n"
     "HELLO, TRAINERS!\l"
     "It's me, the POKé DUDE!\p");
 static const u8 sTeachyTvText_BattleScript1[] = _(
-    "Today, the POKé DUDE's here to\n"
+    "Today, the Poké Dude's here to\n"
     "tell you about how you can battle\l"
     "POKéMON!\p"
     "Say you're out for a stroll when,\n"
@@ -36,7 +36,7 @@ static const u8 sTeachyTvText_BattleScript2[] = _(
     "Remember, TRAINERS, a good deed\n"
     "a day brings happiness to stay!");
 static const u8 sTeachyTvText_StatusScript1[] = _(
-    "Today, the POKé DUDE's here to\n"
+    "Today, the Poké Dude's here to\n"
     "tell you about status problems!\p"
     "Status problems include poisoning,\n"
     "paralysis, sleep, burn…\p"
@@ -103,7 +103,7 @@ static const u8 sTeachyTvText_MatchupsScript2[] = _(
     "Remember, a good deed a day\n"
     "brings happiness to stay!");
 static const u8 sTeachyTvText_CatchingScript1[] = _(
-    "Today, the POKé DUDE's going to\n"
+    "Today, the Poké Dude's going to\n"
     "show you how to catch POKéMON!\p"
     "Just imagine… A groovy POKéMON\n"
     "suddenly appearing in the wild!\p"
@@ -117,7 +117,7 @@ static const u8 sTeachyTvText_CatchingScript1[] = _(
     "Keep your eyes glued to the super\n"
     "POKé DUDE SHOW!");
 static const u8 sTeachyTvText_CatchingScript2[] = _(
-    "If your first POKé BALL fails to\n"
+    "If your first Poké Ball fails to\n"
     "catch the POKéMON, don't give up!\p"
     "Keep throwing POKé BALLS…\n"
     "It's bound to work sometime!\p"
@@ -138,7 +138,7 @@ static const u8 sTeachyTvText_TMsScript1[] = _(
     "You can check them out in detail,\n"
     "too.");
 const u8 gPokedudeText_TMTypes[] = _(
-    "POKé DUDE: NORMAL, WATER, GRASS…\n"
+    "Poké Dude: Normal, Water, Grass…\n"
     "TMs also come in types.\p"
     "Check the type and teach it to\n"
     "a POKéMON that matches up well.\p"
@@ -164,7 +164,7 @@ static const u8 sTeachyTvText_TMsScript2[] = _(
     "Remember, TRAINERS, a good deed\n"
     "a day brings happiness to stay!");
 static const u8 sTeachyTvText_RegisterScript1[] = _(
-    "A TRAINER's BAG has a bunch of\n"
+    "A Trainer's Bag has a bunch of\n"
     "nifty, convenient features!\p"
     "Take stuff in the KEY ITEMS\n"
     "POCKET, for instance.\p"
@@ -178,7 +178,7 @@ static const u8 sTeachyTvText_RegisterScript1[] = _(
     "Keep your eyes glued to the sorta\n"
     "super POKé DUDE SHOW!");
 static const u8 sTeachyTvText_RegisterScript2[] = _(
-    "And now, your TEACHY TV is\n"
+    "And now, your Teachy TV is\n"
     "registered.\p"
     "How do you use it?\n"
     "Well, here's how it works.\p"

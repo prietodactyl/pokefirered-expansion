@@ -111,10 +111,10 @@ static void CreateFadeOutTask(u8, u8);
 static void PrintNameChoiceOptions(u8, u8);
 static void GetDefaultName(u8, u8);
 
-static const u8 sText_Controls[] = _("CONTROLS");
-static const u8 sText_ABUTTONNext_BBUTTONBack[] = _("{A_BUTTON}NEXT {B_BUTTON}BACK");
-static const u8 sText_Boy[] = _("BOY");
-static const u8 sText_Girl[] = _("GIRL");
+static const u8 sText_Controls[] = _("Controls");
+static const u8 sText_ABUTTONNext_BBUTTONBack[] = _("{A_BUTTON}Next {B_BUTTON}Back");
+static const u8 sText_Boy[] = _("Boy");
+static const u8 sText_Girl[] = _("Girl");
 
 extern const struct OamData gOamData_AffineOff_ObjBlend_32x32;
 extern const struct OamData gOamData_AffineOff_ObjNormal_32x32;
