@@ -308,7 +308,7 @@ static const struct MessageWindowInfo sMessageWindowInfo[] = {
         .widerBox = TRUE
     },
     [STDMESSAGE_SAVING_NO_OFF] = {
-        .text = COMPOUND_STRING("Saving‥\nDon'T Turn Off The Power."),
+        .text = COMPOUND_STRING("Saving‥\nDon't Turn Off The Power."),
         .boxType = 2,
         .x = 0,
         .y = 0,

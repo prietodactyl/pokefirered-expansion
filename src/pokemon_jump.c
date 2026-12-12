@@ -461,7 +461,7 @@ static const u8 sText_FilledStorageSpace2[] = _("There's no room left now.");
 static const u8 sText_CantHoldMore[] = _("You can't hold any more!");
 static const u8 sText_WantToPlayAgain2[] = _("Want to play again?");
 static const u8 sText_SomeoneDroppedOut2[] = _("Somebody dropped out.\nThe link will be canceled.");
-static const u8 sText_SavingDontTurnOffPower[] = _("Saving…\nDon'T Turn Off The Power.");
+static const u8 sText_SavingDontTurnOffPower[] = _("Saving…\nDon't Turn Off The Power.");
 
 static const u16 s321Start_Static_Pal[] = INCBIN_U16("graphics/link/321start.gbapal");
 static const u32 s321Start_Static_Gfx[] = INCBIN_U32("graphics/link/321start.4bpp.smol");

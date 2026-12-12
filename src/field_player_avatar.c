@@ -121,6 +121,21 @@ void PlayerStep(enum Direction direction, u16 newKeys, u16 heldKeys)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
+    if (gSaveBlock2Ptr->optionsRunMode == OPTIONS_RUN_MODE_TOGGLE)
+    {
+        if ((newKeys & B_BUTTON) && FlagGet(FLAG_SYS_B_DASH))
+        {
+            if (FlagGet(FLAG_SYS_RUN_TOGGLE))
+                FlagClear(FLAG_SYS_RUN_TOGGLE);
+            else
+                FlagSet(FLAG_SYS_RUN_TOGGLE);
+        }
+    }
+    else
+    {
+        FlagClear(FLAG_SYS_RUN_TOGGLE);
+    }
+
     HandleWarpArrowSpriteHideShow(playerObjEvent);
     if (!gPlayerAvatar.preventStep && !TryUpdatePlayerSpinDirection())
     {
@@ -541,7 +556,24 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         return;
     }
 
-    if ((heldKeys & B_BUTTON) && FlagGet(FLAG_SYS_B_DASH)
+        if (gSaveBlock2Ptr->optionsRunMode == OPTIONS_RUN_MODE_TOGGLE)
+    {
+        // Si no se puede correr acá, se apaga el toggle
+        if (!FlagGet(FLAG_SYS_B_DASH)
+            || IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior)
+            || FollowerNPCComingThroughDoor())
+            FlagClear(FLAG_SYS_RUN_TOGGLE);
+    }
+    else
+    {
+        FlagClear(FLAG_SYS_RUN_TOGGLE);
+    }
+
+    bool8 wantsToRun = (gSaveBlock2Ptr->optionsRunMode == OPTIONS_RUN_MODE_TOGGLE)
+        ? FlagGet(FLAG_SYS_RUN_TOGGLE)
+        : (heldKeys & B_BUTTON);
+
+    if (wantsToRun && FlagGet(FLAG_SYS_B_DASH)
         && !IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior)
         && !FollowerNPCComingThroughDoor())
     {

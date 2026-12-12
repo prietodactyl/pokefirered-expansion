@@ -648,7 +648,7 @@ struct SaveBlock2
 
     u16 playTimeSeconds:6;
     u16 optionsButtonMode:2;  // OPTIONS_BUTTON_MODE_[NORMAL/LR/L_EQUALS_A]
-    u16 optionsTextSpeed:3; // OPTIONS_TEXT_SPEED_[SLOW/MID/FAST]
+    u16 optionsTextSpeed:3; // OPTIONS_TEXT_SPEED_[SLOW/MID/FAST/INSTANT]
     u16 optionsWindowFrameType:5; // Specifies one of the 20 decorative borders for text boxes
 
     u8 playerName[PLAYER_NAME_LENGTH + 1];
@@ -660,7 +660,8 @@ struct SaveBlock2
     u8 optionsSound:1; // OPTIONS_SOUND_[MONO/STEREO]
     u8 optionsBattleStyle:1; // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
     bool8 optionsBattleSceneOff:1; // whether battle animations are disabled
-    u8 unused1:5;
+	u8 optionsRunMode:1; // OPTIONS_RUN_MODE_[HOLD/TOGGLE]
+    u8 unused1:4;
 
 #if FREE_POKEMON_JUMP == FALSE
     struct PokemonJumpRecords pokeJump;

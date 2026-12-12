@@ -183,6 +183,9 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT  0
 #define OPTIONS_BATTLE_STYLE_SET    1
 
+#define OPTIONS_RUN_MODE_HOLD   0
+#define OPTIONS_RUN_MODE_TOGGLE 1
+
 enum CallStdID
 {
     STD_OBTAIN_ITEM,

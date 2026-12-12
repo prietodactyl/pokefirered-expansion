@@ -383,7 +383,7 @@ const u8 gText_DexSortLightestDescription[] = _("Owned Pokémon are listed from 
 const u8 gText_DexSortTallestDescription[] = _("Owned Pokémon are listed from the\ntallest to the smallest.");
 const u8 gText_DexSortSmallestDescription[] = _("Owned Pokémon are listed from the\nsmallest to the tallest.");
 const u8 gText_DexEmptyString[] = _("");
-const u8 gText_DexSearchDontSpecify[] = _("Don'T Specify.");
+const u8 gText_DexSearchDontSpecify[] = _("Don't Specify.");
 
 const u8 gText_UnkHeight[] = _("{CLEAR_TO 0x0A}??'??”");
 const u8 gText_UnkHeightMetric[] = _("???.? m");

@@ -15,6 +15,8 @@
 #include "text_window.h"
 #include "gba/m4a_internal.h"
 
+#define OPTIONS_VISIBLE_COUNT 7
+
 // Menu items
 enum
 {
@@ -24,6 +26,7 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+	MENUITEM_RUNMODE,
     MENUITEM_CANCEL,
     MENUITEM_COUNT
 };
@@ -40,6 +43,7 @@ struct OptionMenu
 {
     /*0x00*/ u16 option[MENUITEM_COUNT];
     /*0x0E*/ u16 cursorPos;
+             u16 scrollPos;
     /*0x10*/ u8 loadState;
     /*0x11*/ u8 state;
     /*0x12*/ u8 loadPaletteState;
@@ -81,15 +85,15 @@ static const struct WindowTemplate sOptionMenuWinTemplates[] =
         .paletteNum = 1,
         .baseBlock = 2
     },
-    {
-        .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 7,
-        .width = 26,
-        .height = 12,
-        .paletteNum = 1,
-        .baseBlock = 0x36
-    },
+	{
+		.bg = 0,
+		.tilemapLeft = 2,
+		.tilemapTop = 7,
+		.width = 26,
+		.height = 12,
+		.paletteNum = 1,
+		.baseBlock = 0x36
+	},
     {
         .bg = 2,
         .tilemapLeft = 0,
@@ -134,7 +138,7 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
 };
 
 static const u16 sOptionMenuPalette[] = INCBIN_U16("graphics/misc/option_menu.gbapal");
-static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, 0};
+static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {4, 2, 2, 2, 3, 10, 2, 0};
 
 static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
@@ -144,6 +148,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_SOUND]       = COMPOUND_STRING("Sound"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("Button Mode"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("Frame"),
+	[MENUITEM_RUNMODE]     = COMPOUND_STRING("Run Mode"),
     [MENUITEM_CANCEL]      = gText_Cancel,
 };
 
@@ -152,6 +157,7 @@ static const u8 *const sTextSpeedOptions[] =
     COMPOUND_STRING("Slow"),
     COMPOUND_STRING("Mid"),
     gText_Fast,
+    COMPOUND_STRING("Instant"),
 };
 
 static const u8 *const sBattleSceneOptions[] =
@@ -175,8 +181,14 @@ static const u8 *const sSoundOptions[] =
 static const u8 *const sButtonTypeOptions[] =
 {
     gText_Help,
-	COMPOUND_STRING("Lr"),
+	COMPOUND_STRING("LR"),
 	COMPOUND_STRING("L=A"),
+};
+
+static const u8 *const sTextRunMode[] =
+{
+    COMPOUND_STRING("Hold"),
+    COMPOUND_STRING("Toggle"),
 };
 
 static const u8 sOptionMenuPickSwitchCancelTextColor[] = {TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
@@ -209,12 +221,14 @@ void CB2_InitOptionMenu(void)
     sOptionMenuPtr->loadPaletteState = 0;
     sOptionMenuPtr->state = 0;
     sOptionMenuPtr->cursorPos = 0;
+	sOptionMenuPtr->scrollPos = 0;
     sOptionMenuPtr->option[MENUITEM_TEXTSPEED] = gSaveBlock2Ptr->optionsTextSpeed;
     sOptionMenuPtr->option[MENUITEM_BATTLESCENE] = gSaveBlock2Ptr->optionsBattleSceneOff;
     sOptionMenuPtr->option[MENUITEM_BATTLESTYLE] = gSaveBlock2Ptr->optionsBattleStyle;
     sOptionMenuPtr->option[MENUITEM_SOUND] = gSaveBlock2Ptr->optionsSound;
     sOptionMenuPtr->option[MENUITEM_BUTTONMODE] = gSaveBlock2Ptr->optionsButtonMode;
     sOptionMenuPtr->option[MENUITEM_FRAMETYPE] = gSaveBlock2Ptr->optionsWindowFrameType;
+    sOptionMenuPtr->option[MENUITEM_RUNMODE] = gSaveBlock2Ptr->optionsRunMode;
 
     for (i = 0; i < MENUITEM_COUNT - 1; i++)
     {
@@ -265,9 +279,11 @@ static void CB2_OptionMenu(void)
         LoadOptionMenuItemNames();
         break;
     case 7:
-        for (i = 0; i < MENUITEM_COUNT; i++)
-            BufferOptionMenuString(i);
-        break;
+		for (i = 0; i < MENUITEM_COUNT; i++)
+			BufferOptionMenuString(i);
+		PutWindowTilemap(1);
+		CopyWindowToVram(1, COPYWIN_FULL);
+		break;
     case 8:
         UpdateSettingSelectionDisplay(sOptionMenuPtr->cursorPos);
         break;
@@ -361,6 +377,7 @@ static bool8 LoadOptionMenuPalette(void)
 
 static void Task_OptionMenu(u8 taskId)
 {
+    u8 i;
     switch (sOptionMenuPtr->loadState)
     {
     case 0:
@@ -387,12 +404,25 @@ static void Task_OptionMenu(u8 taskId)
             LoadBgTiles(1, GetWindowFrameTilesPal(sOptionMenuPtr->option[MENUITEM_FRAMETYPE])->tiles, 0x120, 0x1AA);
             LoadPalette(GetWindowFrameTilesPal(sOptionMenuPtr->option[MENUITEM_FRAMETYPE])->pal, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
             BufferOptionMenuString(sOptionMenuPtr->cursorPos);
+            PutWindowTilemap(1);
+            CopyWindowToVram(1, COPYWIN_FULL);
             break;
         case 3:
             UpdateSettingSelectionDisplay(sOptionMenuPtr->cursorPos);
             break;
         case 4:
             BufferOptionMenuString(sOptionMenuPtr->cursorPos);
+            PutWindowTilemap(1);
+            CopyWindowToVram(1, COPYWIN_FULL);
+            break;
+        case 5:
+            FillWindowPixelBuffer(1, PIXEL_FILL(1));
+            LoadOptionMenuItemNames();
+            for (i = 0; i < MENUITEM_COUNT; i++)
+                BufferOptionMenuString(i);
+            PutWindowTilemap(1);
+            CopyWindowToVram(1, COPYWIN_FULL);
+            UpdateSettingSelectionDisplay(sOptionMenuPtr->cursorPos);
             break;
         }
         break;
@@ -441,21 +471,35 @@ static u8 OptionMenu_ProcessInput(void)
             return 4;
     }
     else if (JOY_REPEAT(DPAD_UP))
-    {
-        if (sOptionMenuPtr->cursorPos == MENUITEM_TEXTSPEED)
-            sOptionMenuPtr->cursorPos = MENUITEM_CANCEL;
-        else
-            sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos - 1;
-        return 3;
-    }
-    else if (JOY_REPEAT(DPAD_DOWN))
-    {
-        if (sOptionMenuPtr->cursorPos == MENUITEM_CANCEL)
-            sOptionMenuPtr->cursorPos = MENUITEM_TEXTSPEED;
-        else
-            sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos + 1;
-        return 3;
-    }
+	{
+		if (sOptionMenuPtr->cursorPos == MENUITEM_TEXTSPEED)
+		{
+			sOptionMenuPtr->cursorPos = MENUITEM_CANCEL;
+			sOptionMenuPtr->scrollPos = MENUITEM_COUNT - OPTIONS_VISIBLE_COUNT;
+		}
+		else
+		{
+			sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos - 1;
+			if (sOptionMenuPtr->cursorPos < sOptionMenuPtr->scrollPos)
+				sOptionMenuPtr->scrollPos = sOptionMenuPtr->cursorPos;
+		}
+		return 5;
+	}
+	else if (JOY_REPEAT(DPAD_DOWN))
+	{
+		if (sOptionMenuPtr->cursorPos == MENUITEM_CANCEL)
+		{
+			sOptionMenuPtr->cursorPos = MENUITEM_TEXTSPEED;
+			sOptionMenuPtr->scrollPos = 0;
+		}
+		else
+		{
+			sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos + 1;
+			if (sOptionMenuPtr->cursorPos >= sOptionMenuPtr->scrollPos + OPTIONS_VISIBLE_COUNT)
+				sOptionMenuPtr->scrollPos = sOptionMenuPtr->cursorPos - OPTIONS_VISIBLE_COUNT + 1;
+		}
+		return 5;
+	}
     else if (JOY_NEW(B_BUTTON) || JOY_NEW(A_BUTTON))
     {
         return 1;
@@ -473,9 +517,13 @@ static void BufferOptionMenuString(u8 selection)
     u8 dst[3];
     u8 x, y;
 
+    if (selection < sOptionMenuPtr->scrollPos
+        || selection >= sOptionMenuPtr->scrollPos + OPTIONS_VISIBLE_COUNT)
+        return;
+
     memcpy(dst, sOptionMenuTextColor, 3);
     x = 0x82;
-    y = ((GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) - 1) * selection) + 2;
+    y = ((GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) - 1) * (selection - sOptionMenuPtr->scrollPos)) + 2;
     FillWindowPixelRect(1, 1, x, y, 0x46, GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT));
 
     switch (selection)
@@ -501,11 +549,12 @@ static void BufferOptionMenuString(u8 selection)
         StringAppendN(str, buf, 3);
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, str);
         break;
+	case MENUITEM_RUNMODE:
+        AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sTextRunMode[sOptionMenuPtr->option[selection]]);	
+        break;
     default:
         break;
     }
-    PutWindowTilemap(1);
-    CopyWindowToVram(1, COPYWIN_FULL);
 }
 
 static void CloseAndSaveOptionMenu(u8 taskId)
@@ -519,6 +568,7 @@ static void CloseAndSaveOptionMenu(u8 taskId)
     gSaveBlock2Ptr->optionsSound = sOptionMenuPtr->option[MENUITEM_SOUND];
     gSaveBlock2Ptr->optionsButtonMode = sOptionMenuPtr->option[MENUITEM_BUTTONMODE];
     gSaveBlock2Ptr->optionsWindowFrameType = sOptionMenuPtr->option[MENUITEM_FRAMETYPE];
+    gSaveBlock2Ptr->optionsRunMode = sOptionMenuPtr->option[MENUITEM_RUNMODE];
     SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
     FREE_AND_SET_NULL(sOptionMenuPtr);
     DestroyTask(taskId);
@@ -563,8 +613,10 @@ static void LoadOptionMenuItemNames(void)
     FillWindowPixelBuffer(1, PIXEL_FILL(1));
     for (i = 0; i < MENUITEM_COUNT; i++)
     {
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (u8)((i * (GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);
-    }
+    if (i < sOptionMenuPtr->scrollPos || i >= sOptionMenuPtr->scrollPos + OPTIONS_VISIBLE_COUNT)
+        continue;
+    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (u8)(((i - sOptionMenuPtr->scrollPos) * (GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - (i - sOptionMenuPtr->scrollPos), TEXT_SKIP_DRAW, NULL);
+	}
 }
 
 static void UpdateSettingSelectionDisplay(u16 selection)
@@ -572,7 +624,7 @@ static void UpdateSettingSelectionDisplay(u16 selection)
     u16 maxLetterHeight, y;
 
     maxLetterHeight = GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT);
-    y = selection * (maxLetterHeight - 1) + 0x3A;
+    y = (selection - sOptionMenuPtr->scrollPos) * (maxLetterHeight - 1) + 0x3A;
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(y, y + maxLetterHeight));
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0x10, 0xE0));
 }
