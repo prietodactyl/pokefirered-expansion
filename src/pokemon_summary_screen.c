@@ -2300,9 +2300,12 @@ static void PokeSum_PrintTrainerMemo_Mon_HeldByOT(void)
     u8 metLocation;
     u8 levelStr[5];
     u8 mapNameStr[32];
-    u8 natureMetOrHatchedAtLevelStr[152];
+    u8 natureMetOrHatchedAtLevelStr[256];
+	u8 friendshipStr[8];
 
     DynamicPlaceholderTextUtil_Reset();
+	ConvertIntToDecimalStringN(friendshipStr, GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_FRIENDSHIP), STR_CONV_MODE_LEFT_ALIGN, 3);
+	DynamicPlaceholderTextUtil_SetPlaceholderPtr(3, friendshipStr);
     nature = GetNature(&sMonSummaryScreen->currentMon);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gNaturesInfo[nature].name);
     level = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_MET_LEVEL);
@@ -2354,9 +2357,12 @@ static void PokeSum_PrintTrainerMemo_Mon_NotHeldByOT(void)
     u8 metLocation;
     u8 levelStr[5];
     u8 mapNameStr[32];
-    u8 natureMetOrHatchedAtLevelStr[152];
+    u8 natureMetOrHatchedAtLevelStr[256];
+	u8 friendshipStr[8];
 
     DynamicPlaceholderTextUtil_Reset();
+	ConvertIntToDecimalStringN(friendshipStr, GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_FRIENDSHIP), STR_CONV_MODE_LEFT_ALIGN, 3);
+	DynamicPlaceholderTextUtil_SetPlaceholderPtr(3, friendshipStr);
     nature = GetNature(&sMonSummaryScreen->currentMon);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gNaturesInfo[nature].name);
 
@@ -2408,6 +2414,7 @@ static void PokeSum_PrintTrainerMemo_Mon_NotHeldByOT(void)
         else
             DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, sText_PokeSum_ApparentlyMet);
     }
+
 
     AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL, 0, 3, 0, 0, sLevelNickTextColors[0], TEXT_SKIP_DRAW, natureMetOrHatchedAtLevelStr);
 }
