@@ -93,3 +93,7 @@ tools/compresSmol/compresSmolTilemap
 *.smolTM
 __pycache__
 fix_caps.py
+Token.txt
+*.ss1
+*.ss2
+src/oak_speech.txt

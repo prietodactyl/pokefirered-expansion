@@ -66,6 +66,10 @@
 #define LABEL_WINDOW_BG 1
 #define NUM_LABEL_WINDOWS 2
 
+#define AREA_LIST_WINDOW_BG 0
+#define AREA_LIST_VISIBLE_COUNT 9
+#define AREA_LIST_WINDOW_ID_UNUSED 0xFF
+
 enum PokedexAreaLabels
 {
     DEX_AREA_LABEL_TIME_OF_DAY,
@@ -109,6 +113,13 @@ struct
     /*0xFBC*/ u8 areaUnknownGraphicsBuffer[0x600];
     /*0xFC0*/ u8 areaScreenLabelIds[NUM_LABEL_WINDOWS];
     /*0xFC8*/ u8 areaState;
+    /*0xFC9*/ u8 showingList;
+    /*0xFCA*/ u8 listScroll;
+    /*0xFCB*/ u8 listCount;
+    /*0xFCC*/ u8 listWindowId;
+    /*0xFCD*/ bool8 listWindowActive;
+    /*0xFCE*/ u8 paddingList[2];
+    /*0xFD0*/ mapsec_u16_t listMapSecs[MAX_AREA_HIGHLIGHTS + MAX_AREA_MARKERS];
 } static EWRAM_DATA *sPokedexAreaScreen = NULL;
 
 EWRAM_DATA u8 gAreaTimeOfDay = 0;
@@ -127,6 +138,10 @@ static void CreateAreaMarkerSprites(void);
 static void LoadAreaUnknownGraphics(void);
 static void CreateAreaUnknownSprites(void);
 static void Task_HandlePokedexAreaScreenInput(u8);
+static void BuildAreaLocationList(void);
+static void ShowAreaLocationList(void);
+static void HideAreaLocationList(void);
+static void DrawAreaLocationList(void);
 static void ResetPokedexAreaMapBg(void);
 static void DestroyAreaScreenSprites(void);
 static void AddTimeOfDayLabels(void);
@@ -136,6 +151,10 @@ static void PrintAreaLabelText(const u8 *text, enum PokedexAreaLabels labelId, i
 static void ClearAreaWindowLabel(enum PokedexAreaLabels labelId);
 
 bool32 ShouldShowAreaUnknownLabel(void);
+
+static const u8 sText_AreaLocationList_Title[] = _("AREA");
+static const u8 sText_AreaLocationList_Unknown[] = _("Area Unknown");
+static const u8 sText_AreaLocationList_Dash[] = _("-");
 
 static const u32 sAreaGlow_Pal[] = INCBIN_U32("graphics/pokedex/emerald/area_glow.gbapal");
 static const u32 sAreaGlow_Gfx[] = INCBIN_U32("graphics/pokedex/emerald/area_glow.4bpp.smol");
@@ -849,9 +868,199 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
     gTasks[taskId].tState++;
 }
 
+static const u8 sFontColor_AreaList[3] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+static struct Sprite *sAreaListPlayerIconSprite = NULL;
+static void (*sAreaListPlayerIconCallback)(struct Sprite *) = NULL;
+
+static const u16 sAreaListWindowPalette[16] =
+{
+    RGB_BLACK,          // 0 - transparente / fondo de letra
+    RGB_WHITE,          // 1 - fondo blanco de la ventana (PIXEL_FILL(1))
+    RGB_BLACK,          // 2 - letra negra (TEXT_COLOR_DARK_GRAY -> 2)
+    RGB(20, 20, 20),   // 3 - sombra gris (TEXT_COLOR_LIGHT_GRAY -> 3)
+    RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK,
+    RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK,
+    RGB_BLACK, RGB_BLACK, RGB_BLACK, RGB_BLACK,
+};
+
+static const struct WindowTemplate sAreaLocationListWindowTemplate =
+{
+    .bg = AREA_LIST_WINDOW_BG,
+    .tilemapLeft = 0,
+    .tilemapTop = 2,
+    .width = 30,
+    .height = 16,
+    .paletteNum = 15,
+    .baseBlock = 0x000,
+};
+
+static void BuildAreaLocationList(void)
+{
+    u16 i, j;
+    mapsec_u16_t mapSecId;
+    bool8 found;
+
+    sPokedexAreaScreen->listCount = 0;
+
+    // Overworld (rutas, ciudades, etc.)
+    for (i = 0; i < sPokedexAreaScreen->numOverworldAreas; i++)
+    {
+        mapSecId = sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId;
+        if (mapSecId >= MAPSEC_NONE)
+            continue;
+        found = FALSE;
+        for (j = 0; j < sPokedexAreaScreen->listCount; j++)
+            if (sPokedexAreaScreen->listMapSecs[j] == mapSecId) { found = TRUE; break; }
+        if (!found)
+            sPokedexAreaScreen->listMapSecs[sPokedexAreaScreen->listCount++] = mapSecId;
+    }
+    // Especiales (cuevas, etc. - markers circulares)
+    for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+    {
+        mapSecId = sPokedexAreaScreen->specialAreaRegionMapSectionIds[i];
+        if (mapSecId >= MAPSEC_NONE)
+            continue;
+        found = FALSE;
+        for (j = 0; j < sPokedexAreaScreen->listCount; j++)
+            if (sPokedexAreaScreen->listMapSecs[j] == mapSecId) { found = TRUE; break; }
+        if (!found)
+            sPokedexAreaScreen->listMapSecs[sPokedexAreaScreen->listCount++] = mapSecId;
+    }
+    sPokedexAreaScreen->listScroll = 0;
+}
+
+static void DrawAreaLocationList(void)
+{
+    u16 i;
+    u8 y;
+    const u8 *name;
+
+    if (!sPokedexAreaScreen->listWindowActive)
+        return;
+
+    FillWindowPixelBuffer(sPokedexAreaScreen->listWindowId, PIXEL_FILL(1));
+    // Título
+    AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, 20, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Title);
+    // Si no hay nada
+    if (sPokedexAreaScreen->listCount == 0)
+    {
+        AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, 36, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Unknown);
+    }
+    else
+    {
+        for (i = 0; i < AREA_LIST_VISIBLE_COUNT; i++)
+        {
+            if (sPokedexAreaScreen->listScroll + i >= sPokedexAreaScreen->listCount)
+                break;
+            name = gRegionMapEntries[sPokedexAreaScreen->listMapSecs[sPokedexAreaScreen->listScroll + i]].name;
+            y = 36 + i * 10;
+            // Bullets simples: "-" + nombre
+            AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Dash);
+            AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 14, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, name);
+        }
+    }
+    PutWindowTilemap(sPokedexAreaScreen->listWindowId);
+    CopyWindowToVram(sPokedexAreaScreen->listWindowId, COPYWIN_FULL);
+}
+
+static void ShowAreaLocationList(void)
+{
+    BuildAreaLocationList();
+    // Tapamos mapa + glow
+    HideBg(3);
+    HideBg(2);
+
+    // Configurar BG0 para ventanas, estaba sin usar en Area
+	SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(15) | BGCNT_16COLOR | BGCNT_TXT256x256);
+    SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_CHARBASEINDEX, 2);
+    SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_MAPBASEINDEX, 15);
+    SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_PALETTEMODE, 0);
+    // Paleta de ventanas estándar en la 15, para que 1=blanco, 2=negro
+    LoadPalette(sAreaListWindowPalette, BG_PLTT_ID(15), sizeof(sAreaListWindowPalette));
+    FillBgTilemapBufferRect(AREA_LIST_WINDOW_BG, 0, 0, 0, 32, 32, 0);
+    CopyBgTilemapBufferToVram(AREA_LIST_WINDOW_BG);
+
+    // Ocultar markers + player icon + Area Unknown (son sprites, no BGs)
+    for (u16 i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
+        if (sPokedexAreaScreen->areaMarkerSprites[i])
+            sPokedexAreaScreen->areaMarkerSprites[i]->invisible = TRUE;
+    for (u16 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse)
+            gSprites[i].invisible = TRUE; // en Hide: = FALSE
+    }
+	// El player icon tiene callback propio que lo vuelve a mostrar,
+    // hay que anularlo y guardarlo para restaurarlo en Hide
+    for (u16 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback != SpriteCallbackDummy)
+        {
+            sAreaListPlayerIconSprite = &gSprites[i];
+            sAreaListPlayerIconCallback = gSprites[i].callback;
+            gSprites[i].callback = SpriteCallbackDummy;
+            gSprites[i].invisible = TRUE;
+        }
+    }
+    sPokedexAreaScreen->listWindowId = AddWindow(&sAreaLocationListWindowTemplate);
+    sPokedexAreaScreen->listWindowActive = TRUE;
+    sPokedexAreaScreen->showingList = TRUE;
+    ShowBg(AREA_LIST_WINDOW_BG);
+    DrawAreaLocationList();
+}
+
+static void HideAreaLocationList(void)
+{
+    if (sPokedexAreaScreen->listWindowActive)
+    {
+        ClearWindowTilemap(sPokedexAreaScreen->listWindowId);
+        RemoveWindow(sPokedexAreaScreen->listWindowId);
+        sPokedexAreaScreen->listWindowActive = FALSE;
+        sPokedexAreaScreen->listWindowId = AREA_LIST_WINDOW_ID_UNUSED;
+    }
+    sPokedexAreaScreen->showingList = FALSE;
+    HideBg(AREA_LIST_WINDOW_BG);
+    FillBgTilemapBufferRect(AREA_LIST_WINDOW_BG, 0, 0, 0, 32, 32, 0);
+    CopyBgTilemapBufferToVram(AREA_LIST_WINDOW_BG);
+
+    // La ventana de 30x20 pisó la charbase 3 del mapa (600 tiles > 512)
+    // Recargar solo los tiles del mapa, sin Alloc
+    {
+        enum RegionMapType regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        void *tilemap;
+        DecompressAndCopyTileDataToVram(3, gRegionMapInfos[regionMapType].dexMapGfx, 0, 0, 0);
+        tilemap = DecompressAndCopyTileDataToVram(3, gRegionMapInfos[regionMapType].dexMapTilemap, 0, 0, 1);
+        (void)tilemap;
+        CpuCopy32(gRegionMapInfos[regionMapType].dexMapPalette, &gPlttBufferUnfaded[BG_PLTT_ID(7)], gRegionMapInfos[regionMapType].dexMapPaletteSize);
+    }
+    // La ventana también pisó la charbase 2 del glow, recargarlo
+    ResetDrawAreaGlowState();
+    while (DrawAreaGlow());
+
+    // Restaurar callback del player icon
+    if (sAreaListPlayerIconSprite != NULL && sAreaListPlayerIconCallback != NULL)
+    {
+        sAreaListPlayerIconSprite->callback = sAreaListPlayerIconCallback;
+        sAreaListPlayerIconSprite->invisible = FALSE;
+        sAreaListPlayerIconSprite = NULL;
+        sAreaListPlayerIconCallback = NULL;
+    }
+    ShowBg(3);
+    ShowBg(2);
+    // Restaurar sprites
+    for (u16 i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
+        if (sPokedexAreaScreen->areaMarkerSprites[i])
+            sPokedexAreaScreen->areaMarkerSprites[i]->invisible = FALSE;
+    for (u16 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse)
+            gSprites[i].invisible = FALSE;
+    }
+}
+
 static void Task_HandlePokedexAreaScreenInput(u8 taskId)
 {
-    DoAreaGlow();
+    if (!sPokedexAreaScreen->showingList)
+        DoAreaGlow();
     switch (gTasks[taskId].tState)
     {
     default:
@@ -862,6 +1071,63 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             return;
         break;
     case 1:
+	    if (JOY_NEW(A_BUTTON))
+        {
+            if (sPokedexAreaScreen->showingList)
+                HideAreaLocationList();
+            else
+                ShowAreaLocationList();
+            PlaySE(SE_DEX_PAGE);
+            // No avanzamos de state, quedamos en la misma pantalla
+            sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
+            return;
+        }
+        else if (sPokedexAreaScreen->showingList)
+        {
+            // En lista: UP/DOWN scrollean, B vuelve a mapa, LEFT/RIGHT salen
+            if (JOY_NEW(DPAD_UP) && sPokedexAreaScreen->listScroll > 0)
+            {
+                sPokedexAreaScreen->listScroll--;
+                DrawAreaLocationList();
+                PlaySE(SE_DEX_PAGE);
+            }
+            else if (JOY_NEW(DPAD_DOWN) && sPokedexAreaScreen->listScroll + AREA_LIST_VISIBLE_COUNT < sPokedexAreaScreen->listCount)
+            {
+                sPokedexAreaScreen->listScroll++;
+                DrawAreaLocationList();
+                PlaySE(SE_DEX_PAGE);
+            }
+            else if (JOY_NEW(B_BUTTON))
+            {
+                HideAreaLocationList();
+                PlaySE(SE_DEX_PAGE);
+            }
+            else if (JOY_NEW(DPAD_LEFT) || (JOY_NEW(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
+            {
+                gTasks[taskId].data[1] = 1;
+                PlaySE(SE_DEX_PAGE);
+            }
+            else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
+            {
+                if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sPokedexAreaScreen->species), FLAG_GET_CAUGHT))
+                {
+                    PlaySE(SE_FAILURE);
+                    return;
+                }
+                gTasks[taskId].data[1] = 2;
+                PlaySE(SE_DEX_PAGE);
+            }
+            else
+            {
+                sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
+                return;
+            }
+            // Si salimos (data[1] != 0), dejamos que el case 2 haga el fade
+            if (gTasks[taskId].data[1] != 0)
+                break;
+            sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
+            return;
+        }
         if (JOY_NEW(B_BUTTON))
         {
             gTasks[taskId].data[1] = 1;
@@ -922,6 +1188,8 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         ResetPokedexAreaMapBg();
         DestroyTask(taskId);
         FreePokedexAreaMapBgNum();
+		if (sPokedexAreaScreen->showingList)
+            HideAreaLocationList();
         FREE_AND_SET_NULL(sPokedexAreaScreen);
         return;
     }
