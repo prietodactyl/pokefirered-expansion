@@ -2135,13 +2135,31 @@ static void PrintInfoPage(void)
     if (!sMonSummaryScreen->isEgg)
     {
         u32 fontId;
+        u8 otCombined[20];
+        u8 friendshipStr[8];
 
         fontId = GetInfoPageFontIdForString(sMonSummaryScreen->dexNumStrBuf, 47);
         AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], fontId, 47, 5, colors, TEXT_SKIP_DRAW, sMonSummaryScreen->dexNumStrBuf);
-        fontId = GetInfoPageFontIdForString(sMonSummaryScreen->otNameStrBuf, 47);
-        AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], fontId, 47, 49, colors, TEXT_SKIP_DRAW, sMonSummaryScreen->otNameStrBuf);
-        fontId = GetInfoPageFontIdForString(sMonSummaryScreen->otIdStrBuf, 47);
-        AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], fontId, 47, 64, colors, TEXT_SKIP_DRAW, sMonSummaryScreen->otIdStrBuf);
+
+        // OT + ID juntos en Y=49
+        StringCopy(otCombined, sMonSummaryScreen->otNameStrBuf);
+		StringAppend(otCombined, COMPOUND_STRING(" "));
+		StringAppend(otCombined, sMonSummaryScreen->otIdStrBuf);
+
+		// Si la línea es larga (7 letras + ID = 13 chars), usar fuente fina
+		if (StringLength(otCombined) >= 11)
+			fontId = FONT_SMALL_NARROW;
+		else
+			fontId = GetInfoPageFontIdForString(otCombined, 47);
+
+		AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], fontId, 47, 49, colors, TEXT_SKIP_DRAW, otCombined);
+
+        // FRIEND valor en Y=64
+        ConvertIntToDecimalStringN(friendshipStr, GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_FRIENDSHIP), STR_CONV_MODE_LEFT_ALIGN, 3);
+		StringAppend(friendshipStr, COMPOUND_STRING("/255"));
+		fontId = GetInfoPageFontIdForString(friendshipStr, 47);
+		AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], fontId, 47, 64, colors, TEXT_SKIP_DRAW, friendshipStr);
+
         fontId = GetInfoPageFontIdForString(sMonSummaryScreen->itemNameStrBuf, 47);
         AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], fontId, 47, 79, colors, TEXT_SKIP_DRAW, sMonSummaryScreen->itemNameStrBuf);
     }

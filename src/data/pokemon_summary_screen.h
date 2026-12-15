@@ -1,10 +1,10 @@
-static const u8 sText_PokeSum_MetInATrade[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03}\nMet in a trade.");
-static const u8 sText_PokeSum_FatefulEncounterMet[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03}\nMet in a fateful encounter when\nat {LV_2} {DYNAMIC 0x01}.");
-static const u8 sText_PokeSum_Met[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03}\nMet in {DYNAMIC 0x02} at {LV_2} {DYNAMIC 0x01}.");
-static const u8 sText_PokeSum_ApparentlyMet[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03}\nApparently met in {DYNAMIC 0x02}\nat {LV_2} {DYNAMIC 0x01}.");
-static const u8 sText_PokeSum_Hatched[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03}\nHatched: {DYNAMIC 0x02}\nat {LV_2} {DYNAMIC 0x01}.");
-static const u8 sText_PokeSum_FatefulEncounterHatched[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03} Met in a fateful\nencounter (hatched: {DYNAMIC 0x02}\nat {LV_2} {DYNAMIC 0x01}).");
-static const u8 sText_PokeSum_ApparentlyFatefulEncounterHatched[] = _("{DYNAMIC 0x00} nature. Friendship: {DYNAMIC 0x03} Apparently met in\na fateful encounter (hatched:\n{DYNAMIC 0x02} at {LV_2} {DYNAMIC 0x01}).");
+static const u8 sText_PokeSum_MetInATrade[] = _("{DYNAMIC 0x00} nature.\nMet in a trade.");
+static const u8 sText_PokeSum_FatefulEncounterMet[] = _("{DYNAMIC 0x00} nature.\nMet in a fateful encounter when\nat {LV_2} {DYNAMIC 0x01}.");
+static const u8 sText_PokeSum_Met[] = _("{DYNAMIC 0x00} nature.\nMet in {DYNAMIC 0x02} at {LV_2} {DYNAMIC 0x01}.");
+static const u8 sText_PokeSum_ApparentlyMet[] = _("{DYNAMIC 0x00} nature.\nApparently met in {DYNAMIC 0x02}\nat {LV_2} {DYNAMIC 0x01}.");
+static const u8 sText_PokeSum_Hatched[] = _("{DYNAMIC 0x00} nature.\nHatched: {DYNAMIC 0x02}\nat {LV_2} {DYNAMIC 0x01}.");
+static const u8 sText_PokeSum_FatefulEncounterHatched[] = _("{DYNAMIC 0x00} nature. Met in a fateful\nencounter (hatched: {DYNAMIC 0x02}\nat {LV_2} {DYNAMIC 0x01}).");
+static const u8 sText_PokeSum_ApparentlyFatefulEncounterHatched[] = _("{DYNAMIC 0x00} nature. Apparently met in\na fateful encounter (hatched:\n{DYNAMIC 0x02} at {LV_2} {DYNAMIC 0x01}).");
 static const u8 sText_PokeSum_ATrade[] = _("a trade");
 static const u8 gText_Somewhere[] = _("Somewhere");
 static const u8 sText_PokeSum_PageName_PokemonInfo[] = _("Pokémon Info");
