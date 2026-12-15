@@ -155,7 +155,7 @@ static const u8 sText_Stats_Gender_50[] = _("♀ 1/1 ♂");     //_("♀ 50 / 50
 static const u8 sText_Stats_Gender_75[] = _("♀ 3/1 ♂");     //_("♀ 75 / 25 ♂");
 static const u8 sText_Stats_Gender_87_5[] = _("♀ 7/1 ♂");
 static const u8 sText_Stats_Gender_100[] = _("♀");
-static const u8 sText_Stats_CatchRate[] = _("Catch{0x5B}: ");
+static const u8 sText_Stats_CatchRate[] = _("Catch Rate: ");
 static const u8 sText_Stats_CatchRate_Legend[] = _("Legendary");
 static const u8 sText_Stats_CatchRate_VeryHard[] = _("Very Hard");
 static const u8 sText_Stats_CatchRate_Difficult[] = _("Difficult");
@@ -164,6 +164,9 @@ static const u8 sText_Stats_CatchRate_Relaxed[] = _("Relaxed");
 static const u8 sText_Stats_CatchRate_Easy[] = _("Easy");
 static const u8 sText_Stats_ExpYield[] = _("EXP Yield: ");
 static const u8 sText_Stats_EggCycles[] = _("Hatch Steps:");
+static const u8 sText_Stats_HeldItems[] = _("Items:");
+static const u8 sText_Stats_HeldItem_50[] = _("50%:");
+static const u8 sText_Stats_HeldItem_5[] = _("5%:");
 static const u8 sText_Stats_EggCycles_VeryFast[] = _("{EMOJI_BOLT}{EMOJI_DIZZYEGG}");
 static const u8 sText_Stats_EggCycles_Fast[] = _("{EMOJI_DIZZYEGG}");
 static const u8 sText_Stats_EggCycles_Normal[] = _("{EMOJI_DIZZYEGG}{EMOJI_DIZZYEGG}");
@@ -368,6 +371,8 @@ struct PokemonStats
     u8 eggCycles;
     u16 expYield;
     u8 friendship;
+    enum Item itemCommon;
+    enum Item itemRare;
     enum Ability ability0;
     enum Ability ability1;
     enum Ability abilityHidden;
@@ -1387,7 +1392,7 @@ static const struct WindowTemplate sStatsScreen_WindowTemplates[] =
         .tilemapLeft = 0,
         .tilemapTop = 6,
         .width = 12,
-        .height = 8,
+        .height = 11,
         .paletteNum = 0,
         .baseBlock = 1 + 60 + 40 + 48,
     },
@@ -1399,7 +1404,7 @@ static const struct WindowTemplate sStatsScreen_WindowTemplates[] =
         .width = 12,
         .height = 2,
         .paletteNum = 15,
-        .baseBlock = 1 + 60 + 40 + 48 + 96,
+        .baseBlock = 1 + 60 + 40 + 48 + 96 + 36,
     },
     [WIN_STATS_MOVES_TOP] =
     {
@@ -1409,7 +1414,7 @@ static const struct WindowTemplate sStatsScreen_WindowTemplates[] =
         .width = 18,
         .height = 4,
         .paletteNum = 0,
-        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24,
+        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 36,
     },
     [WIN_STATS_MOVES_DESCRIPTION] =
     {
@@ -1419,7 +1424,7 @@ static const struct WindowTemplate sStatsScreen_WindowTemplates[] =
         .width = 18,
         .height = 4,
         .paletteNum = 0,
-        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72,
+        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 36,
     },
     [WIN_STATS_MOVES_BOTTOM] =
     {
@@ -1429,7 +1434,7 @@ static const struct WindowTemplate sStatsScreen_WindowTemplates[] =
         .width = 18,
         .height = 2,
         .paletteNum = 0,
-        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 72,
+        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 72 + 36,
     },
     [WIN_STATS_ABILITIES] =
     {
@@ -1439,17 +1444,17 @@ static const struct WindowTemplate sStatsScreen_WindowTemplates[] =
         .width = 18,
         .height = 8,
         .paletteNum = 0,
-        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 72 + 36,
+        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 72 + 36 + 36,
     },
     [WIN_STATS_LEFT_UNUSED] =
     {
         .bg = 2,
         .tilemapLeft = 0,
-        .tilemapTop = 14,
+        .tilemapTop = 17,
         .width = 12,
-        .height = 4,
+        .height = 1,
         .paletteNum = 0,
-        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 72 + 36 + 144,
+        .baseBlock = 1 + 60 + 40 + 48 + 96 + 24 + 72 + 72 + 36 + 144 + 36,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -4288,7 +4293,7 @@ static void PrintInfoScreenText(const u8 *str, u8 left, u8 top)
     color[1] = TEXT_DYNAMIC_COLOR_6;
     color[2] = TEXT_COLOR_LIGHT_GRAY;
 
-    AddTextPrinterParameterized4(0, 1, left, top, 0, 0, color, -1, str);
+    AddTextPrinterParameterized4(0, 1, left, top, 0, -2, color, -1, str);
 }
 static void PrintInfoScreenTextWhite(const u8* str, u8 left, u8 top)
 {
@@ -4814,6 +4819,8 @@ static void SaveMonDataInStruct(void)
     sPokedexView->sPokemonStats.evYield_Defense     = evs[STAT_SPATK];
     sPokedexView->sPokemonStats.evYield_SpDefense   = evs[STAT_SPDEF];
     sPokedexView->sPokemonStats.catchRate           = gSpeciesInfo[species].catchRate;
+    sPokedexView->sPokemonStats.itemCommon          = gSpeciesInfo[species].itemCommon;
+    sPokedexView->sPokemonStats.itemRare            = gSpeciesInfo[species].itemRare;
     sPokedexView->sPokemonStats.growthRate          = gSpeciesInfo[species].growthRate;
     sPokedexView->sPokemonStats.eggGroup1           = gSpeciesInfo[species].eggGroups[0];
     sPokedexView->sPokemonStats.eggGroup2           = gSpeciesInfo[species].eggGroups[1];
@@ -5468,7 +5475,7 @@ static void PrintStatsScreen_Left(u8 taskId)
     u8 base_x_second_row = 43;
     u8 base_y_offset = 11;
     u8 base_i = 0;
-    u8 base_y = 5;
+    u8 base_y = 4;
     u32 align_x;
     u8 total_x = 93;
     u8 strEV[25];
@@ -5648,18 +5655,9 @@ static void PrintStatsScreen_Left(u8 taskId)
 
         //Catch rate
         PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate, base_x, base_y + base_y_offset*base_i);
-        if (catchRate <= 10)
-            PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_Legend, base_x + x_offset_column, base_y + base_y_offset*base_i);
-        else if (catchRate <= 70)
-            PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_VeryHard, base_x + x_offset_column, base_y + base_y_offset*base_i);
-        else if (catchRate <= 100)
-            PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_Difficult, base_x + x_offset_column, base_y + base_y_offset*base_i);
-        else if (catchRate <= 150)
-            PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_Medium, base_x + x_offset_column, base_y + base_y_offset*base_i);
-        else if (catchRate <= 200)
-            PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_Relaxed, base_x + x_offset_column, base_y + base_y_offset*base_i);
-        else
-            PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate_Easy, base_x + x_offset_column, base_y + base_y_offset*base_i);
+        ConvertIntToDecimalStringN(gStringVar1, catchRate, STR_CONV_MODE_RIGHT_ALIGN, 3);
+        align_x = GetStringRightAlignXOffset(0, gStringVar1, total_x);
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, gStringVar1, align_x, base_y + base_y_offset*base_i);
         base_i++;
 
         //Growth rate
@@ -5689,43 +5687,9 @@ static void PrintStatsScreen_Left(u8 taskId)
         }
         align_x = GetStringRightAlignXOffset(0, strEV, total_x);
         PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
-    }
-    else
-    {
-        //Exp Yield
-        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_ExpYield, base_x, base_y + base_y_offset*base_i);
-        ConvertIntToDecimalStringN(gStringVar1, sPokedexView->sPokemonStats.expYield, STR_CONV_MODE_RIGHT_ALIGN, 3);
-        PrintStatsScreenTextSmall(WIN_STATS_LEFT, gStringVar1, base_x + base_x_offset, base_y + base_y_offset*base_i);
-        base_i++;
-
-        //Friendship
-        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_Friendship, base_x, base_y + base_y_offset*base_i);
-        switch (sPokedexView->sPokemonStats.friendship)
-        {
-        case 35:
-            StringCopy(strEV, sText_Stats_Friendship_BigAnger);
-            break;
-        case 70:
-            StringCopy(strEV, sText_Stats_Friendship_Neutral);
-            break;
-        case 90:
-            StringCopy(strEV, sText_Stats_Friendship_Happy);
-            break;
-        case 100:
-            StringCopy(strEV, sText_Stats_Friendship_Happy);
-            break;
-        case 140:
-            StringCopy(strEV, sText_Stats_Friendship_BigSmile);
-            break;
-        default:
-            ConvertIntToDecimalStringN(strEV, sPokedexView->sPokemonStats.friendship, STR_CONV_MODE_RIGHT_ALIGN, 3);
-            break;
-        }
-        align_x = GetStringRightAlignXOffset(0, strEV, total_x);
-        PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
-        base_i++;
-
-        //Egg cycles
+		base_i++;
+		
+		//Egg cycles
         if (sPokedexView->sPokemonStats.eggGroup1 == EGG_GROUP_NO_EGGS_DISCOVERED || sPokedexView->sPokemonStats.eggGroup2 == EGG_GROUP_NO_EGGS_DISCOVERED) //Species without eggs (legendaries etc)
         {
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_EggCycles, base_x, base_y + base_y_offset*base_i);
@@ -5734,26 +5698,9 @@ static void PrintStatsScreen_Left(u8 taskId)
         else
         {
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_EggCycles, base_x, base_y + base_y_offset*base_i);
-            if (sPokedexView->sPokemonStats.eggCycles <= 10)
-            {
-                StringCopy(strEV, sText_Stats_EggCycles_VeryFast);
-                align_x = 76;
-            }
-            else if (sPokedexView->sPokemonStats.eggCycles <= 20)
-            {
-                StringCopy(strEV, sText_Stats_EggCycles_Fast);
-                align_x = 85;
-            }
-            else if (sPokedexView->sPokemonStats.eggCycles <= 30)
-            {
-                StringCopy(strEV, sText_Stats_EggCycles_Normal);
-                align_x = 76;
-            }
-            else
-            {
-                StringCopy(strEV, sText_Stats_EggCycles_Slow);
-                align_x = 67;
-            }
+            // 1 egg cycle = 256 steps en el motor
+            ConvertIntToDecimalStringN(strEV, sPokedexView->sPokemonStats.eggCycles * 256, STR_CONV_MODE_RIGHT_ALIGN, 5);
+            align_x = GetStringRightAlignXOffset(0, strEV, total_x);
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
         }
         base_i++;
@@ -5874,6 +5821,67 @@ static void PrintStatsScreen_Left(u8 taskId)
             PrintStatsScreenTextSmall(WIN_STATS_LEFT, gStringVar1, base_x, base_y + base_y_offset*base_i);
         }
         base_i++;
+		
+    }
+    else
+    {
+        //Exp Yield
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_ExpYield, base_x, base_y + base_y_offset*base_i);
+        ConvertIntToDecimalStringN(gStringVar1, sPokedexView->sPokemonStats.expYield, STR_CONV_MODE_RIGHT_ALIGN, 3);
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, gStringVar1, base_x + base_x_offset, base_y + base_y_offset*base_i);
+        base_i++;
+
+        //Friendship
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_Friendship, base_x, base_y + base_y_offset*base_i);
+        switch (sPokedexView->sPokemonStats.friendship)
+        {
+        case 35:
+            StringCopy(strEV, sText_Stats_Friendship_BigAnger);
+            break;
+        case 70:
+            StringCopy(strEV, sText_Stats_Friendship_Neutral);
+            break;
+        case 90:
+            StringCopy(strEV, sText_Stats_Friendship_Happy);
+            break;
+        case 100:
+            StringCopy(strEV, sText_Stats_Friendship_Happy);
+            break;
+        case 140:
+            StringCopy(strEV, sText_Stats_Friendship_BigSmile);
+            break;
+        default:
+            ConvertIntToDecimalStringN(strEV, sPokedexView->sPokemonStats.friendship, STR_CONV_MODE_RIGHT_ALIGN, 3);
+            break;
+        }
+        align_x = GetStringRightAlignXOffset(0, strEV, total_x);
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
+        base_i++;
+
+        //Held Items
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_HeldItems, base_x, base_y + base_y_offset*base_i);
+        base_i++;
+
+        // 50% - Common
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_HeldItem_50, base_x, base_y + base_y_offset*base_i);
+        if (sPokedexView->sPokemonStats.itemCommon == ITEM_NONE)
+            StringCopy(strEV, gText_ThreeHyphens);
+        else
+            StringCopy(strEV, GetItemName(sPokedexView->sPokemonStats.itemCommon));
+        align_x = GetStringRightAlignXOffset(0, strEV, total_x);
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
+        base_i++;
+
+        // 5% - Rare
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_HeldItem_5, base_x, base_y + base_y_offset*base_i);
+        if (sPokedexView->sPokemonStats.itemRare == ITEM_NONE)
+            StringCopy(strEV, gText_ThreeHyphens);
+        else
+            StringCopy(strEV, GetItemName(sPokedexView->sPokemonStats.itemRare));
+        align_x = GetStringRightAlignXOffset(0, strEV, total_x);
+        PrintStatsScreenTextSmall(WIN_STATS_LEFT, strEV, align_x, base_y + base_y_offset*base_i);
+        base_i++;
+
     }
 }
 
@@ -6374,6 +6382,9 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
     //Calculate previous evolution
     for (enum Species i = 0; i < NUM_SPECIES; i++)
     {
+        if (!IsSpeciesEnabled(i))
+            continue;
+
         const struct Evolution *evolutions = GetSpeciesEvolutions(i);
         if (evolutions == NULL)
             continue;
@@ -6420,6 +6431,9 @@ static u8 PrintPreEvolutions(u8 taskId, enum Species species)
     {
         for (enum Species i = 0; i < NUM_SPECIES; i++)
         {
+            if (!IsSpeciesEnabled(i))
+                continue;
+
             const struct Evolution *evolutions = GetSpeciesEvolutions(i);
             if (evolutions == NULL)
                 continue;
@@ -6549,6 +6563,8 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
         left = !left;
 
         targetSpecies = evolutions[i].targetSpecies;
+        if (!IsSpeciesEnabled(targetSpecies))
+            continue;
         bool32 isAlcremie = IsSpeciesAlcremie(targetSpecies);
 
         u32 speciesNameWidthInChars = GetSpeciesNameWidthInChars(GetSpeciesName(targetSpecies));

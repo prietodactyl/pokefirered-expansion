@@ -31,9 +31,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 50,
         .description = COMPOUND_STRING(
             "It makes its nest in a giant tree in the\n"
-            "forest. It ferociously guards against\n"
-            "anything nearing its territory. It is said\n"
-            "to be the protector of the forest's trees."),
+            "forest. It ferociously guards\n"
+            "against anything nearing its\n"
+            "territory. It is said to be the\n"
+            "protector of the forest's trees."),
         .pokemonScale = 541,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -101,10 +102,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 9,
         .weight = 216,
         .description = COMPOUND_STRING(
-            "Leaves grow out of this Pokémon's body.\n"
-            "They help obscure a Grovyle from the eyes\n"
-            "of its enemies while it is in a thickly\n"
-            "overgrown forest."),
+            "Leaves grow out of this Pokémon's\n"
+            "body. They help obscure a Grovyle\n"
+            "from the eyes of its enemies while it is\n"
+            "in a thickly overgrown forest."),
         .pokemonScale = 360,
         .pokemonOffset = 5,
         .trainerScale = 256,
@@ -177,10 +178,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 17,
         .weight = 522,
         .description = COMPOUND_STRING(
-            "In the jungle, its power is without equal.\n"
-            "This Pokémon carefully grows trees and\n"
-            "plants. It regulates its body temperature\n"
-            "by basking in sunlight."),
+            "In the jungle, its power is without\n"
+            "equal. This Pokémon carefully grows\n"
+            "trees and plants. It regulates its\n"
+            "body temperature by basking in\n"
+            "sunlight."),
         .pokemonScale = 256,
         .pokemonOffset = -1,
         .trainerScale = 275,
@@ -252,9 +254,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 552,
         .description = COMPOUND_STRING(
             "Thanks to the power in its quick legs,\n"
-            "Mega Sceptile can be on its opponent in a\n"
-            "flash. It can cut off a portion of its tail\n"
-            "to fire it like a missile at an opponent."),
+            "Mega Sceptile can be on its opponent in\n"
+            "a flash. It can cut off a portion of its\n"
+            "tail to fire it like a missile at an\n"
+            "opponent."),
         .pokemonScale = 256,
         .pokemonOffset = -1,
         .trainerScale = 275,
@@ -322,10 +325,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 25,
         .description = COMPOUND_STRING(
-            "If attacked, it strikes back by spitting\n"
-            "balls of fire it forms in its stomach.\n"
-            "A Torchic dislikes darkness because it\n"
-            "can't see its surroundings."),
+            "If attacked, it strikes back by\n"
+            "spitting balls of fire it forms in its\n"
+            "stomach. A Torchic dislikes darkness\n"
+            "because it can't see its surroundings."),
         .pokemonScale = 566,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -408,8 +411,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 195,
         .description = COMPOUND_STRING(
             "It lashes out with 10 kicks per second.\n"
-            "Its strong fighting instinct compels it\n"
-            "to keep up its offensive until the\n"
+            "Its strong fighting instinct compels\n"
+            "it to keep up its offensive until the\n"
             "opponent gives up."),
         .pokemonScale = 343,
         .pokemonOffset = 5,
@@ -494,10 +497,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 19,
         .weight = 520,
         .description = COMPOUND_STRING(
-            "It learns martial arts that use punches\n"
-            "and kicks. Every several years, its old\n"
-            "feathers burn off, and new, supple\n"
-            "feathers grow back in their place."),
+            "It learns martial arts that use\n"
+            "punches and kicks. Every several\n"
+            "years, its old feathers burn off, and\n"
+            "new, supple feathers grow back in\n"
+            "their place."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 301,
@@ -583,10 +587,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 19,
         .weight = 520,
         .description = COMPOUND_STRING(
-            "As it unleashes a flurry of savage kicks,\n"
-            "its legs can begin to burn from the\n"
-            "friction of the surrounding atmosphere.\n"
-            "They're always a source of pride to it."),
+            "As it unleashes a flurry of savage\n"
+            "kicks, its legs can begin to burn from\n"
+            "the friction of the surrounding\n"
+            "atmosphere. They're always a source\n"
+            "of pride to it."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 301,
@@ -656,8 +661,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "On land, it can powerfully lift large\n"
             "boulders by planting its four feet and\n"
-            "heaving. It sleeps by burying itself in soil\n"
-            "at the water's edge."),
+            "heaving. It sleeps by burying itself\n"
+            "in soil at the water's edge."),
         .pokemonScale = 535,
         .pokemonOffset = 20,
         .trainerScale = 256,
@@ -725,10 +730,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 280,
         .description = COMPOUND_STRING(
-            "Its toughened hind legs enable it to stand\n"
-            "upright. Because it weakens if its skin\n"
-            "dries out, it replenishes fluids by playing\n"
-            "in mud."),
+            "Its toughened hind legs enable it to\n"
+            "stand upright. Because it weakens if\n"
+            "its skin dries out, it replenishes\n"
+            "fluids by playing in mud."),
         .pokemonScale = 340,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -805,10 +810,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 819,
         .description = COMPOUND_STRING(
-            "If it senses the approach of a storm and\n"
-            "a tidal wave, it protects its seaside nest\n"
-            "by piling up boulders. It swims as fast as\n"
-            "a jet ski."),
+            "If it senses the approach of a storm\n"
+            "and a tidal wave, it protects its\n"
+            "seaside nest by piling up boulders. It\n"
+            "swims as fast as a jet ski."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -881,10 +886,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 19,
         .weight = 1020,
         .description = COMPOUND_STRING(
-            "When it Mega Evolves, the strength that it\n"
-            "needs to act in the water is increased.\n"
-            "It can use its tenacious power\n"
-            "both on land and in the water."),
+            "When it Mega Evolves, the strength\n"
+            "that it needs to act in the water is\n"
+            "increased. It can use its tenacious\n"
+            "power both on land and in the water."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -963,9 +968,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 136,
         .description = COMPOUND_STRING(
             "It savagely threatens foes with bared\n"
-            "fangs. It chases after fleeing targets\n"
-            "tenaciously. It turns tail and runs,\n"
-            "however, if the foe strikes back."),
+            "fangs. It chases after fleeing\n"
+            "targets tenaciously. It turns tail and\n"
+            "runs, however, if the foe strikes\n"
+            "back."),
         .pokemonScale = 481,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -1036,9 +1042,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 370,
         .description = COMPOUND_STRING(
             "In the wild, Mightyena live in a pack.\n"
-            "They never defy their leader's orders.\n"
-            "They defeat foes with perfectly\n"
-            "coordinated teamwork."),
+            "They never defy their leader's\n"
+            "orders. They defeat foes with\n"
+            "perfectly coordinated teamwork."),
         .pokemonScale = 362,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -1119,9 +1125,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 175,
         .description = COMPOUND_STRING(
             "Rubbing its nose against the ground, it\n"
-            "always wanders about back and forth in\n"
-            "search of something. It is distinguished\n"
-            "by the zigzag footprints it leaves."),
+            "always wanders about back and forth\n"
+            "in search of something. It is\n"
+            "distinguished by the zigzag\n"
+            "footprints it leaves."),
         .pokemonScale = 560,
         .pokemonOffset = 22,
         .trainerScale = 256,
@@ -1196,10 +1203,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 325,
         .description = COMPOUND_STRING(
-            "It is exceedingly fast if it only has to run\n"
-            "in a straight line. When it spots pond-\n"
-            "dwelling prey underwater, it quickly leaps\n"
-            "in and catches it with its sharp claws."),
+            "It is exceedingly fast if it only has to\n"
+            "run in a straight line. When it spots\n"
+            "pond- dwelling prey underwater, it\n"
+            "quickly leaps in and catches it with its\n"
+            "sharp claws."),
         .pokemonScale = 321,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -1267,10 +1275,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 175,
         .description = COMPOUND_STRING(
-            "Its restlessness has it constantly moving\n"
-            "in zigzags. It will purposely run into other\n"
-            "Pokémon to start fights. It's thought to\n"
-            "be the oldest form of Zigzagoon."),
+            "Its restlessness has it constantly\n"
+            "moving in zigzags. It will purposely\n"
+            "run into other Pokémon to start\n"
+            "fights. It's thought to be the oldest\n"
+            "form of Zigzagoon."),
         .pokemonScale = 560,
         .pokemonOffset = 22,
         .trainerScale = 256,
@@ -1335,9 +1344,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 325,
         .description = COMPOUND_STRING(
             "This very aggressive Pokémon will\n"
-            "recklessly challenge opponents stronger\n"
-            "than itself. It uses its long tongue to\n"
-            "taunt them to then tackle forcefully."),
+            "recklessly challenge opponents\n"
+            "stronger than itself. It uses its long\n"
+            "tongue to taunt them to then tackle\n"
+            "forcefully."),
         .pokemonScale = 321,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -1402,8 +1412,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "Its voice is staggering in volume.\n"
             "Obstagoon has a tendency to take on a\n"
-            "threatening posture and shout--this move\n"
-            "is known as Obstruct."),
+            "threatening posture and shout--this\n"
+            "move is known as Obstruct."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,
@@ -1475,9 +1485,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 36,
         .description = COMPOUND_STRING(
             "It sticks to tree branches and eats\n"
-            "leaves. The thread it spits from its mouth,\n"
-            "which becomes gooey when it touches\n"
-            "air, slows the movement of its foes."),
+            "leaves. The thread it spits from its\n"
+            "mouth, which becomes gooey when it\n"
+            "touches air, slows the movement of its\n"
+            "foes."),
         .pokemonScale = 711,
         .pokemonOffset = 24,
         .trainerScale = 256,
@@ -1546,9 +1557,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 100,
         .description = COMPOUND_STRING(
             "It prepares for evolution using the\n"
-            "energy it stored while it was a Wurmple.\n"
-            "It keeps watch over the surroundings with\n"
-            "its two eyes."),
+            "energy it stored while it was a\n"
+            "Wurmple. It keeps watch over the\n"
+            "surroundings with its two eyes."),
         .pokemonScale = 431,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -1623,10 +1634,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 10,
         .weight = 284,
         .description = COMPOUND_STRING(
-            "Its colorfully patterned wings are its\n"
-            "most prominent feature. It flies through\n"
-            "flower-covered fields collecting pollen.\n"
-            "It attacks ferociously when angered."),
+            "Its colorfully patterned wings are\n"
+            "its most prominent feature. It flies\n"
+            "through flower-covered fields\n"
+            "collecting pollen. It attacks\n"
+            "ferociously when angered."),
         .pokemonScale = 298,
         .pokemonOffset = -1,
         .trainerScale = 256,
@@ -1717,10 +1729,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 115,
         .description = COMPOUND_STRING(
-            "To avoid detection by its enemies, it hides\n"
-            "motionlessly beneath large leaves and in\n"
-            "the gaps of branches. It also attaches\n"
-            "dead leaves to its body for camouflage."),
+            "To avoid detection by its enemies, it\n"
+            "hides motionlessly beneath large\n"
+            "leaves and in the gaps of branches. It\n"
+            "also attaches dead leaves to its body\n"
+            "for camouflage."),
         .pokemonScale = 391,
         .pokemonOffset = 20,
         .trainerScale = 256,
@@ -1799,10 +1812,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 316,
         .description = COMPOUND_STRING(
-            "It is a nocturnal Pokémon that flies from\n"
-            "fields and mountains to the attraction of\n"
-            "streetlights at night. It looses highly\n"
-            "toxic powder from its wings."),
+            "It is a nocturnal Pokémon that flies\n"
+            "from fields and mountains to the\n"
+            "attraction of streetlights at night.\n"
+            "It looses highly toxic powder from its\n"
+            "wings."),
         .pokemonScale = 269,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -1896,9 +1910,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 26,
         .description = COMPOUND_STRING(
             "This Pokémon lives in ponds with clean\n"
-            "water. It is known to ferry small Pokémon\n"
-            "across ponds by carrying them on the\n"
-            "broad leaf on its head."),
+            "water. It is known to ferry small\n"
+            "Pokémon across ponds by carrying them\n"
+            "on the broad leaf on its head."),
         .pokemonScale = 406,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -1966,10 +1980,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 325,
         .description = COMPOUND_STRING(
-            "In the evening, it takes great delight in\n"
-            "popping out of rivers and startling people.\n"
-            "It feeds on aquatic moss that grows on\n"
-            "rocks in the riverbed."),
+            "In the evening, it takes great delight\n"
+            "in popping out of rivers and startling\n"
+            "people. It feeds on aquatic moss that\n"
+            "grows on rocks in the riverbed."),
         .pokemonScale = 277,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -2043,10 +2057,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 550,
         .description = COMPOUND_STRING(
-            "When it hears festive music, all the cells\n"
-            "in its body become stimulated, and it\n"
-            "begins moving in rhythm. It does not\n"
-            "quail even when it faces a tough opponent."),
+            "When it hears festive music, all the\n"
+            "cells in its body become stimulated,\n"
+            "and it begins moving in rhythm. It does\n"
+            "not quail even when it faces a tough\n"
+            "opponent."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 268,
@@ -2206,10 +2221,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 10,
         .weight = 280,
         .description = COMPOUND_STRING(
-            "A forest-dwelling Pokémon that is skilled\n"
-            "at climbing trees. Its long and pointed\n"
-            "nose is its weak point. It loses power if\n"
-            "the nose is gripped."),
+            "A forest-dwelling Pokémon that is\n"
+            "skilled at climbing trees. Its long and\n"
+            "pointed nose is its weak point. It loses\n"
+            "power if the nose is gripped."),
         .pokemonScale = 299,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -2304,10 +2319,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 13,
         .weight = 596,
         .description = COMPOUND_STRING(
-            "It is said to arrive on chilly, wintry winds.\n"
-            "Feared from long ago as the guardian of\n"
-            "forests, this Pokémon lives in a deep\n"
-            "forest where people do not venture."),
+            "It is said to arrive on chilly, wintry\n"
+            "winds. Feared from long ago as the\n"
+            "guardian of forests, this Pokémon\n"
+            "lives in a deep forest where people do\n"
+            "not venture."),
         .pokemonScale = 290,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -2386,10 +2402,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 3,
         .weight = 23,
         .description = COMPOUND_STRING(
-            "Although it is small, it is very courageous.\n"
-            "It will take on a larger Skarmory on an\n"
-            "equal footing. However, its will weakens if\n"
-            "it becomes hungry."),
+            "Although it is small, it is very\n"
+            "courageous. It will take on a larger\n"
+            "Skarmory on an equal footing.\n"
+            "However, its will weakens if it\n"
+            "becomes hungry."),
         .pokemonScale = 465,
         .pokemonOffset = 21,
         .trainerScale = 256,
@@ -2468,10 +2485,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 198,
         .description = COMPOUND_STRING(
-            "A Swellow dives upon prey from far above.\n"
-            "It never misses its targets. It takes to\n"
-            "the skies in search of lands with a warm\n"
-            "climate."),
+            "A Swellow dives upon prey from far\n"
+            "above. It never misses its targets. It\n"
+            "takes to the skies in search of lands\n"
+            "with a warm climate."),
         .pokemonScale = 428,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -2543,9 +2560,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 95,
         .description = COMPOUND_STRING(
             "It makes its nest on a sheer cliff at the\n"
-            "edge of the sea. It has trouble keeping\n"
-            "its wings flapping in flight. Instead, it\n"
-            "soars on updrafts."),
+            "edge of the sea. It has trouble\n"
+            "keeping its wings flapping in flight.\n"
+            "Instead, it soars on updrafts."),
         .pokemonScale = 295,
         .pokemonOffset = -2,
         .trainerScale = 256,
@@ -2624,8 +2641,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 280,
         .description = COMPOUND_STRING(
             "It skims the tops of waves as it flies.\n"
-            "When it spots prey, it uses its large beak\n"
-            "to scoop up the victim with water.\n"
+            "When it spots prey, it uses its large\n"
+            "beak to scoop up the victim with water.\n"
             "It protects its eggs in its beak."),
         .pokemonScale = 288,
         .pokemonOffset = 1,
@@ -2708,9 +2725,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 66,
         .description = COMPOUND_STRING(
             "A Ralts has the power to sense the\n"
-            "emotions of people and Pokémon with the\n"
-            "horns on its head. It takes cover if it\n"
-            "senses any hostility."),
+            "emotions of people and Pokémon with\n"
+            "the horns on its head. It takes cover if\n"
+            "it senses any hostility."),
         .pokemonScale = 457,
         .pokemonOffset = -3,
         .trainerScale = 256,
@@ -2776,10 +2793,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 202,
         .description = COMPOUND_STRING(
-            "A Kirlia has the psychic power to create \n"
-            "a rip in the dimensions and see into the\n"
-            "future. It is said to dance with pleasure\n"
-            "on sunny mornings."),
+            "A Kirlia has the psychic power to\n"
+            "create a rip in the dimensions and see\n"
+            "into the future. It is said to dance\n"
+            "with pleasure on sunny mornings."),
         .pokemonScale = 354,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2854,10 +2871,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 484,
         .description = COMPOUND_STRING(
-            "It apparently does not feel the pull of\n"
-            "gravity because it supports itself with\n"
-            "psychic power. It will give its life to\n"
-            "protect its Trainer."),
+            "It apparently does not feel the pull\n"
+            "of gravity because it supports itself\n"
+            "with psychic power. It will give its\n"
+            "life to protect its Trainer."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -2929,9 +2946,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 484,
         .description = COMPOUND_STRING(
             "By opening its heart, Mega Gardevoir\n"
-            "becomes able to use tremendous psychic\n"
-            "power. The red plate in its chest is said to\n"
-            "be a physical manifestation of its heart."),
+            "becomes able to use tremendous\n"
+            "psychic power. The red plate in its\n"
+            "chest is said to be a physical\n"
+            "manifestation of its heart."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -3008,10 +3026,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 520,
         .description = COMPOUND_STRING(
-            "A master of courtesy and swordsmanship,\n"
-            "it fights using extending swords on its\n"
-            "elbows when trying to protect someone.\n"
-            "It can sense what its foe is thinking."),
+            "A master of courtesy and\n"
+            "swordsmanship, it fights using\n"
+            "extending swords on its elbows when\n"
+            "trying to protect someone. It can\n"
+            "sense what its foe is thinking."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,
@@ -3081,10 +3100,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 564,
         .description = COMPOUND_STRING(
-            "Mega Gallade has a knightly appearance.\n"
-            "It can use its psychic power to reshape\n"
-            "both arms into blades simultaneously and\n"
-            "fight using a dual-wielding style."),
+            "Mega Gallade has a knightly\n"
+            "appearance. It can use its psychic\n"
+            "power to reshape both arms into\n"
+            "blades simultaneously and fight\n"
+            "using a dual-wielding style."),
         .pokemonScale = 259,
         .pokemonOffset = 1,
         .trainerScale = 296,
@@ -3155,9 +3175,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 17,
         .description = COMPOUND_STRING(
             "They gather on puddles after evening\n"
-            "downpours, gliding across the surface\n"
-            "of water as if sliding. It secretes honey\n"
-            "with a sweet aroma from its head."),
+            "downpours, gliding across the\n"
+            "surface of water as if sliding. It\n"
+            "secretes honey with a sweet aroma\n"
+            "from its head."),
         .pokemonScale = 375,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -3233,10 +3254,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 36,
         .description = COMPOUND_STRING(
-            "It intimidates foes with the large eyelike\n"
-            "patterns on its antennae. Because it can't\n"
-            "fly if its wings get wet, it shelters itself\n"
-            "from rain under large trees and eaves."),
+            "It intimidates foes with the large\n"
+            "eyelike patterns on its antennae.\n"
+            "Because it can't fly if its wings get\n"
+            "wet, it shelters itself from rain under\n"
+            "large trees and eaves."),
         .pokemonScale = 378,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -3399,10 +3421,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 392,
         .description = COMPOUND_STRING(
-            "It scatters spores from holes in the cap\n"
-            "on its head. It loves warm and humid\n"
-            "climates. It feeds on trees and plants in\n"
-            "fields and forests."),
+            "It scatters spores from holes in the\n"
+            "cap on its head. It loves warm and\n"
+            "humid climates. It feeds on trees and\n"
+            "plants in fields and forests."),
         .pokemonScale = 324,
         .pokemonOffset = 6,
         .trainerScale = 256,
@@ -3470,10 +3492,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 240,
         .description = COMPOUND_STRING(
-            "It sleeps virtually all day and night long.\n"
-            "It doesn't change its nest its entire life,\n"
-            "but it sometimes travels great distances\n"
-            "by swimming in rivers."),
+            "It sleeps virtually all day and night\n"
+            "long. It doesn't change its nest its\n"
+            "entire life, but it sometimes travels\n"
+            "great distances by swimming in rivers."),
         .pokemonScale = 291,
         .pokemonOffset = 16,
         .trainerScale = 256,
@@ -3542,10 +3564,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 14,
         .weight = 465,
         .description = COMPOUND_STRING(
-            "It can't keep still because its blood boils\n"
-            "with energy. It runs through the fields\n"
-            "and mountains all day to calm itself. If it\n"
-            "doesn't, it can't sleep at night."),
+            "It can't keep still because its blood\n"
+            "boils with energy. It runs through the\n"
+            "fields and mountains all day to calm\n"
+            "itself. If it doesn't, it can't sleep\n"
+            "at night."),
         .pokemonScale = 301,
         .pokemonOffset = 2,
         .trainerScale = 256,
@@ -3621,9 +3644,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 1305,
         .description = COMPOUND_STRING(
             "Hordes of Slaking gather around trees\n"
-            "when fruits come into season. They wait\n"
-            "around patiently for ripened fruits to fall\n"
-            "out of the trees."),
+            "when fruits come into season. They\n"
+            "wait around patiently for ripened\n"
+            "fruits to fall out of the trees."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 300,
@@ -3694,10 +3717,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 55,
         .description = COMPOUND_STRING(
-            "It makes its nest at the roots of a mighty\n"
-            "tree. Using its whiskerlike antennae, it\n"
-            "probes its surroundings in the\n"
-            "pitch-black darkness of soil."),
+            "It makes its nest at the roots of a\n"
+            "mighty tree. Using its whiskerlike\n"
+            "antennae, it probes its surroundings\n"
+            "in the pitch-black darkness of soil."),
         .pokemonScale = 405,
         .pokemonOffset = 21,
         .trainerScale = 256,
@@ -3770,10 +3793,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 120,
         .description = COMPOUND_STRING(
-            "Because it darts about vigorously at high\n"
-            "speed, it is very difficult to see. Hearing\n"
-            "its distinctive cries for too long induces\n"
-            "a headache."),
+            "Because it darts about vigorously at\n"
+            "high speed, it is very difficult to\n"
+            "see. Hearing its distinctive cries for\n"
+            "too long induces a headache."),
         .pokemonScale = 383,
         .pokemonOffset = -9,
         .trainerScale = 256,
@@ -3853,10 +3876,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 12,
         .description = COMPOUND_STRING(
-            "A peculiar Pokémon that floats in air even\n"
-            "though its wings remain completely still.\n"
-            "The inside of its body is hollow and\n"
-            "utterly dark."),
+            "A peculiar Pokémon that floats in air\n"
+            "even though its wings remain\n"
+            "completely still. The inside of its\n"
+            "body is hollow and utterly dark."),
         .pokemonScale = 372,
         .pokemonOffset = -8,
         .trainerScale = 256,
@@ -3926,9 +3949,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 163,
         .description = COMPOUND_STRING(
             "Its cries equal a jet plane in volume.\n"
-            "It inhales through its ear canals. Because\n"
-            "of this system, it can cry continually\n"
-            "without having to catch its breath."),
+            "It inhales through its ear canals.\n"
+            "Because of this system, it can cry\n"
+            "continually without having to catch\n"
+            "its breath."),
         .pokemonScale = 373,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4002,9 +4026,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 405,
         .description = COMPOUND_STRING(
             "It positions the round speakers on its\n"
-            "head to assail foes with ultrasonic waves\n"
-            "at massive volume. It builds power by\n"
-            "stomping the ground."),
+            "head to assail foes with ultrasonic\n"
+            "waves at massive volume. It builds\n"
+            "power by stomping the ground."),
         .pokemonScale = 356,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -4079,10 +4103,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 840,
         .description = COMPOUND_STRING(
-            "It has sound-generating organs all over\n"
-            "its body. It communicates with others by\n"
-            "adjusting the tone and volume of the cries\n"
-            "it emits."),
+            "It has sound-generating organs all\n"
+            "over its body. It communicates with\n"
+            "others by adjusting the tone and\n"
+            "volume of the cries it emits."),
         .pokemonScale = 284,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -4149,10 +4173,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 10,
         .weight = 864,
         .description = COMPOUND_STRING(
-            "It loves to toughen up its body above all\n"
-            "else. If you hear quaking rumbles in a cave,\n"
-            "it is the sound of Makuhita undertaking\n"
-            "strenuous training."),
+            "It loves to toughen up its body above\n"
+            "all else. If you hear quaking rumbles\n"
+            "in a cave, it is the sound of Makuhita\n"
+            "undertaking strenuous training."),
         .pokemonScale = 256,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -4226,9 +4250,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 2538,
         .description = COMPOUND_STRING(
             "It has the habit of challenging others\n"
-            "without hesitation to tests of strength.\n"
-            "It's been known to stand on train tracks\n"
-            "and stop trains using forearm thrusts."),
+            "without hesitation to tests of\n"
+            "strength. It's been known to stand on\n"
+            "train tracks and stop trains using\n"
+            "forearm thrusts."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 343,
@@ -4297,9 +4322,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 970,
         .description = COMPOUND_STRING(
             "Its body emits a powerful magnetism.\n"
-            "It feeds on prey that is pulled in by the\n"
-            "force. Its magnetism is stronger in cold\n"
-            "seasons."),
+            "It feeds on prey that is pulled in by\n"
+            "the force. Its magnetism is stronger in\n"
+            "cold seasons."),
         .pokemonScale = 256,
         .pokemonOffset = 9,
         .trainerScale = 289,
@@ -4376,9 +4401,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 3400,
         .description = COMPOUND_STRING(
             "It freely controls three units called\n"
-            "Mini-Noses using magnetic force.\n"
-            "With them, it can attack its foes from\n"
-            "three directions."),
+            "Mini-Noses using magnetic force. With\n"
+            "them, it can attack its foes from three\n"
+            "directions."),
         .pokemonScale = 265,
         .pokemonOffset = 2,
         .trainerScale = 262,
@@ -4452,10 +4477,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 110,
         .description = COMPOUND_STRING(
-            "A Skitty's adorably cute behavior makes it\n"
-            "highly popular. In battle, it makes its tail\n"
-            "puff out. It threatens foes with a sharp\n"
-            "growl."),
+            "A Skitty's adorably cute behavior\n"
+            "makes it highly popular. In battle, it\n"
+            "makes its tail puff out. It threatens\n"
+            "foes with a sharp growl."),
         .pokemonScale = 492,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -4533,9 +4558,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 326,
         .description = COMPOUND_STRING(
             "Rather than keeping a permanent lair,\n"
-            "it habitually seeks comfortable spots and\n"
-            "sleeps there. It is nocturnal and becomes\n"
-            "active at dusk."),
+            "it habitually seeks comfortable\n"
+            "spots and sleeps there. It is\n"
+            "nocturnal and becomes active at dusk."),
         .pokemonScale = 322,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -4607,10 +4632,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 110,
         .description = COMPOUND_STRING(
-            "It digs branching holes in caves using its\n"
-            "sharp claws in search of food--raw gems.\n"
-            "A Sableye lurks in darkness and is seen\n"
-            "only rarely."),
+            "It digs branching holes in caves using\n"
+            "its sharp claws in search of food--raw\n"
+            "gems. A Sableye lurks in darkness and\n"
+            "is seen only rarely."),
         .pokemonScale = 451,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4685,9 +4710,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 1610,
         .description = COMPOUND_STRING(
-            "Bathed in the energy of Mega Evolution,\n"
-            "the gemstone on its chest expands, rips\n"
-            "through its skin, and falls out."),
+            "Bathed in the energy of Mega\n"
+            "Evolution, the gemstone on its chest\n"
+            "expands, rips through its skin, and\n"
+            "falls out."),
         .pokemonScale = 451,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4763,10 +4789,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 115,
         .description = COMPOUND_STRING(
-            "Its giant jaws are actually steel horns\n"
-            "that transformed. It fools foes into\n"
-            "complacency with its adorable gestures,\n"
-            "then chomps them with its huge jaws."),
+            "Its giant jaws are actually steel\n"
+            "horns that transformed. It fools foes\n"
+            "into complacency with its adorable\n"
+            "gestures, then chomps them with its\n"
+            "huge jaws."),
         .pokemonScale = 466,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4845,8 +4872,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "Its two sets of jaws thrash about\n"
             "violently as if they each had a will of\n"
-            "their own. One gnash from them can turn a\n"
-            "boulder to dust."),
+            "their own. One gnash from them can turn\n"
+            "a boulder to dust."),
         .pokemonScale = 466,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4916,10 +4943,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 600,
         .description = COMPOUND_STRING(
-            "A Pokémon that is clad in steel armor.\n"
-            "A new suit of armor is made when it evolves.\n"
-            "The old, discarded armor is salvaged as\n"
-            "metal for making iron products."),
+            "A Pokémon that is clad in steel armor. A\n"
+            "new suit of armor is made when it\n"
+            "evolves. The old, discarded armor is\n"
+            "salvaged as metal for making iron\n"
+            "products."),
         .pokemonScale = 419,
         .pokemonOffset = 23,
         .trainerScale = 256,
@@ -4989,9 +5017,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 1200,
         .description = COMPOUND_STRING(
             "When two Lairon meet in the wild, they\n"
-            "fight for territory by bashing into each\n"
-            "other with their steel bodies. The sound\n"
-            "of their collision carries for miles."),
+            "fight for territory by bashing into\n"
+            "each other with their steel bodies.\n"
+            "The sound of their collision carries\n"
+            "for miles."),
         .pokemonScale = 275,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -5065,10 +5094,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 21,
         .weight = 3600,
         .description = COMPOUND_STRING(
-            "Its iron horns grow longer a little at\n"
-            "a time. They are used to determine the\n"
-            "Aggron's age. The gouges in its armor are\n"
-            "worn with pride as mementos from battles."),
+            "Its iron horns grow longer a little at a\n"
+            "time. They are used to determine the\n"
+            "Aggron's age. The gouges in its armor\n"
+            "are worn with pride as mementos from\n"
+            "battles."),
         .pokemonScale = 256,
         .pokemonOffset = -1,
         .trainerScale = 350,
@@ -5140,9 +5170,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 22,
         .weight = 3950,
         .description = COMPOUND_STRING(
-            "When Aggron Mega Evolves into\n"
-            "Mega Aggron, the destructive ability of\n"
-            "its fearsome horns can turn a steel-clad\n"
+            "When Aggron Mega Evolves into Mega\n"
+            "Aggron, the destructive ability of its\n"
+            "fearsome horns can turn a steel-clad\n"
             "tank into so much scrap metal."),
         .pokemonScale = 256,
         .pokemonOffset = -1,
@@ -5211,10 +5241,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 112,
         .description = COMPOUND_STRING(
-            "It continually meditates for hours every\n"
-            "day. As a result of rigorous and dedicated\n"
-            "yoga training, it has tempered its\n"
-            "spiritual power so much it can fly."),
+            "It continually meditates for hours\n"
+            "every day. As a result of rigorous and\n"
+            "dedicated yoga training, it has\n"
+            "tempered its spiritual power so much\n"
+            "it can fly."),
         .pokemonScale = 465,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -5293,10 +5324,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 13,
         .weight = 315,
         .description = COMPOUND_STRING(
-            "Through crushingly harsh yoga training, it\n"
-            "gained the power to foretell its foe's\n"
-            "actions. It battles with elegant, dance-\n"
-            "like movement."),
+            "Through crushingly harsh yoga\n"
+            "training, it gained the power to\n"
+            "foretell its foe's actions. It battles\n"
+            "with elegant, dance- like movement."),
         .pokemonScale = 298,
         .pokemonOffset = 5,
         .trainerScale = 256,
@@ -5384,10 +5415,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 13,
         .weight = 315,
         .description = COMPOUND_STRING(
-            "It uses its amped-up willpower to create\n"
-            "additional arms for itself. The more it\n"
-            "has trained its spirit, the more realistic\n"
-            "and dexterous these arms become."),
+            "It uses its amped-up willpower to\n"
+            "create additional arms for itself.\n"
+            "The more it has trained its spirit, the\n"
+            "more realistic and dexterous these\n"
+            "arms become."),
         .pokemonScale = 298,
         .pokemonOffset = 5,
         .trainerScale = 256,
@@ -5455,10 +5487,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 152,
         .description = COMPOUND_STRING(
-            "It generates electricity using friction\n"
-            "from the atmosphere. In seasons with\n"
-            "especially arid air, its entire body blazes\n"
-            "with violent showers of sparks."),
+            "It generates electricity using\n"
+            "friction from the atmosphere. In\n"
+            "seasons with especially arid air, its\n"
+            "entire body blazes with violent\n"
+            "showers of sparks."),
         .pokemonScale = 290,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -5526,10 +5559,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 402,
         .description = COMPOUND_STRING(
-            "Because lightning falls in their vicinities,\n"
-            "Manectric were thought to have been born\n"
-            "from lightning. In battle, they create\n"
-            "thunderclouds."),
+            "Because lightning falls in their\n"
+            "vicinities, Manectric were thought to\n"
+            "have been born from lightning. In\n"
+            "battle, they create thunderclouds."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 257,
@@ -5602,9 +5635,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 18,
         .weight = 440,
         .description = COMPOUND_STRING(
-            "Too much electricity has built up in its\n"
-            "body, irritating Manectric. Its explosive\n"
-            "speed is equal to that of a lightning bolt."),
+            "Too much electricity has built up in\n"
+            "its body, irritating Manectric. Its\n"
+            "explosive speed is equal to that of a\n"
+            "lightning bolt."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 257,
@@ -5677,10 +5711,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 42,
         .description = COMPOUND_STRING(
-            "It has the trait of cheering on its fellow\n"
-            "Pokémon. By shorting out the electricity\n"
-            "it releases from its paws, it creates\n"
-            "pom-poms for cheering."),
+            "It has the trait of cheering on its\n"
+            "fellow Pokémon. By shorting out the\n"
+            "electricity it releases from its paws,\n"
+            "it creates pom-poms for cheering."),
         .pokemonScale = 515,
         .pokemonOffset = -9,
         .trainerScale = 256,
@@ -5754,10 +5788,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 42,
         .description = COMPOUND_STRING(
-            "At a meeting of Pokémon academics, it was\n"
-            "announced that simultaneous exposure to\n"
-            "electricity from a Plusle and Minun will\n"
-            "promote circulation and boost vitality."),
+            "At a meeting of Pokémon academics, it\n"
+            "was announced that simultaneous\n"
+            "exposure to electricity from a Plusle\n"
+            "and Minun will promote circulation and\n"
+            "boost vitality."),
         .pokemonScale = 512,
         .pokemonOffset = -7,
         .trainerScale = 256,
@@ -5833,10 +5868,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 177,
         .description = COMPOUND_STRING(
-            "With their taillights lit, Volbeat fly in\n"
-            "a swarm, drawing geometric designs in the\n"
-            "night sky. They move their nests if their\n"
-            "pond water becomes dirty."),
+            "With their taillights lit, Volbeat fly\n"
+            "in a swarm, drawing geometric designs\n"
+            "in the night sky. They move their nests\n"
+            "if their pond water becomes dirty."),
         .pokemonScale = 442,
         .pokemonOffset = 16,
         .trainerScale = 256,
@@ -5916,10 +5951,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 177,
         .description = COMPOUND_STRING(
-            "A nocturnal Pokémon that becomes active\n"
-            "upon nightfall. It leads a Volbeat swarm\n"
-            "to draw patterns in the night sky. Over 200\n"
-            "different patterns have been confirmed."),
+            "A nocturnal Pokémon that becomes\n"
+            "active upon nightfall. It leads a\n"
+            "Volbeat swarm to draw patterns in the\n"
+            "night sky. Over 200 different\n"
+            "patterns have been confirmed."),
         .pokemonScale = 572,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -5992,9 +6028,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 12,
         .description = COMPOUND_STRING(
             "Over the winter, it closes its bud and\n"
-            "endures the cold. Sensitive to changing\n"
-            "temperature, the bud is said to bloom\n"
-            "when it feels the sun's warm touch."),
+            "endures the cold. Sensitive to\n"
+            "changing temperature, the bud is said\n"
+            "to bloom when it feels the sun's warm\n"
+            "touch."),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,
@@ -6063,10 +6100,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 3,
         .weight = 20,
         .description = COMPOUND_STRING(
-            "A Roselia that drinks nutritionally rich\n"
-            "springwater blooms with lovely flowers.\n"
-            "The fragrance of its flowers has the\n"
-            "effect of making its foes careless."),
+            "A Roselia that drinks nutritionally\n"
+            "rich springwater blooms with lovely\n"
+            "flowers. The fragrance of its flowers\n"
+            "has the effect of making its foes\n"
+            "careless."),
         .pokemonScale = 677,
         .pokemonOffset = 20,
         .trainerScale = 256,
@@ -6158,10 +6196,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 9,
         .weight = 145,
         .description = COMPOUND_STRING(
-            "Its sweet aroma attracts prey.\n"
-            "With the movements of a dancer,\n"
-            "it strikes with whips that are densely\n"
-            "lined with poison thorns."),
+            "Its sweet aroma attracts prey. With\n"
+            "the movements of a dancer, it strikes\n"
+            "with whips that are densely lined with\n"
+            "poison thorns."),
         .pokemonScale = 338,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -6328,10 +6366,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 17,
         .weight = 800,
         .description = COMPOUND_STRING(
-            "Its powerful stomach acid is capable of\n"
-            "digesting almost anything. The one thing\n"
-            "in the whole world a Swalot can't digest is\n"
-            "its own stomach."),
+            "Its powerful stomach acid is capable\n"
+            "of digesting almost anything. The one\n"
+            "thing in the whole world a Swalot can't\n"
+            "digest is its own stomach."),
         .pokemonScale = 256,
         .pokemonOffset = 6,
         .trainerScale = 345,
@@ -6412,10 +6450,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 208,
         .description = COMPOUND_STRING(
-            "Carvanha attack ships in swarms, making\n"
-            "them sink. Although it is said to be a very\n"
-            "vicious Pokémon, it timidly flees as soon\n"
-            "as it finds itself alone."),
+            "Carvanha attack ships in swarms,\n"
+            "making them sink. Although it is said to\n"
+            "be a very vicious Pokémon, it timidly\n"
+            "flees as soon as it finds itself alone."),
         .pokemonScale = 362,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -6488,10 +6526,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 18,
         .weight = 888,
         .description = COMPOUND_STRING(
-            "The vicious and sly gangster of the sea.\n"
-            "Its skin is specially textured to minimize\n"
-            "drag in water. Its speed tops out at over\n"
-            "75 miles per hour."),
+            "The vicious and sly gangster of the\n"
+            "sea. Its skin is specially textured to\n"
+            "minimize drag in water. Its speed tops\n"
+            "out at over 75 miles per hour."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 317,
@@ -6569,10 +6607,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 25,
         .weight = 1303,
         .description = COMPOUND_STRING(
-            "The yellow patterns it bears are old scars.\n"
-            "The energy from Mega Evolution runs\n"
-            "through them, causing it sharp pain and\n"
-            "suffering."),
+            "The yellow patterns it bears are old\n"
+            "scars. The energy from Mega\n"
+            "Evolution runs through them, causing\n"
+            "it sharp pain and suffering."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 317,
@@ -6641,10 +6679,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 20,
         .weight = 1300,
         .description = COMPOUND_STRING(
-            "While this Pokémon usually lives in the sea,\n"
-            "it can survive on land, although not too\n"
-            "long. It loses vitality if its body becomes\n"
-            "dried out."),
+            "While this Pokémon usually lives in\n"
+            "the sea, it can survive on land,\n"
+            "although not too long. It loses\n"
+            "vitality if its body becomes dried\n"
+            "out."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 493,
@@ -6715,9 +6754,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 3980,
         .description = COMPOUND_STRING(
             "It breathes through nostrils that it\n"
-            "raises above the sea. By inhaling to its\n"
-            "maximum capacity, a Wailord can dive close\n"
-            "to 10,000 feet beneath the waves."),
+            "raises above the sea. By inhaling to\n"
+            "its maximum capacity, a Wailord can\n"
+            "dive close to 10,000 feet beneath the\n"
+            "waves."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 1352,
@@ -6788,10 +6828,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 240,
         .description = COMPOUND_STRING(
-            "A Numel stores boiling magma in the hump\n"
-            "on its back. It is a hardy Pokémon that can\n"
-            "transport a 220-pound load. It has served\n"
-            "humans at work since long ago."),
+            "A Numel stores boiling magma in the\n"
+            "hump on its back. It is a hardy Pokémon\n"
+            "that can transport a 220-pound load.\n"
+            "It has served humans at work since long\n"
+            "ago."),
         .pokemonScale = 342,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -6877,10 +6918,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 19,
         .weight = 2200,
         .description = COMPOUND_STRING(
-            "A Pokémon that lives in the crater of\n"
-            "a volcano. Every 10 years, the volcanoes\n"
-            "on its back erupt violently. Research is\n"
-            "under way on the cause of eruption."),
+            "A Pokémon that lives in the crater of a\n"
+            "volcano. Every 10 years, the\n"
+            "volcanoes on its back erupt\n"
+            "violently. Research is under way on\n"
+            "the cause of eruption."),
         .pokemonScale = 256,
         .pokemonOffset = 7,
         .trainerScale = 345,
@@ -6969,10 +7011,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 25,
         .weight = 3205,
         .description = COMPOUND_STRING(
-            "The humps on its back have transformed\n"
-            "into one large and very active volcano. It\n"
-            "has a deep hatred of water or any moisture\n"
-            "and has an explosive personality."),
+            "The humps on its back have\n"
+            "transformed into one large and very\n"
+            "active volcano. It has a deep hatred\n"
+            "of water or any moisture and has an\n"
+            "explosive personality."),
         .pokemonScale = 256,
         .pokemonOffset = 7,
         .trainerScale = 345,
@@ -7046,8 +7089,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 804,
         .description = COMPOUND_STRING(
             "It battles using energy it gets from\n"
-            "burning coal. When loosing smoke from its\n"
-            "nostrils, it lets off a sound that is\n"
+            "burning coal. When loosing smoke from\n"
+            "its nostrils, it lets off a sound that is\n"
             "similar to a locomotive's horn."),
         .pokemonScale = 390,
         .pokemonOffset = 9,
@@ -7117,10 +7160,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 306,
         .description = COMPOUND_STRING(
-            "A Pokémon that manipulates psychic power\n"
-            "at will. It doesn't stop bouncing even when\n"
-            "it is asleep. It loves eating mushrooms\n"
-            "that grow underground."),
+            "A Pokémon that manipulates psychic\n"
+            "power at will. It doesn't stop\n"
+            "bouncing even when it is asleep. It\n"
+            "loves eating mushrooms that grow\n"
+            "underground."),
         .pokemonScale = 423,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -7194,10 +7238,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 9,
         .weight = 715,
         .description = COMPOUND_STRING(
-            "It stores power in the black pearls on its\n"
-            "forehead. When it uses psychic power, it\n"
-            "performs an odd dance step. Its style of\n"
-            "dancing became hugely popular overseas."),
+            "It stores power in the black pearls on\n"
+            "its forehead. When it uses psychic\n"
+            "power, it performs an odd dance step.\n"
+            "Its style of dancing became hugely\n"
+            "popular overseas."),
         .pokemonScale = 358,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -7356,8 +7401,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "Its big jaws crunch through boulders.\n"
             "Because its head is so big, it has a hard\n"
-            "time getting back upright if it tips over\n"
-            "onto its back."),
+            "time getting back upright if it tips\n"
+            "over onto its back."),
         .pokemonScale = 298,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -7426,10 +7471,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 11,
         .weight = 153,
         .description = COMPOUND_STRING(
-            "It looses ultrasonic waves by rubbing its\n"
-            "wings together. Since a Vibrava's wings\n"
-            "are still in the process of growing, it can\n"
-            "only fly short distances."),
+            "It looses ultrasonic waves by rubbing\n"
+            "its wings together. Since a Vibrava's\n"
+            "wings are still in the process of\n"
+            "growing, it can only fly short\n"
+            "distances."),
         .pokemonScale = 370,
         .pokemonOffset = 11,
         .trainerScale = 256,
@@ -7506,9 +7552,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 820,
         .description = COMPOUND_STRING(
             "The flapping of its wings sounds like\n"
-            "singing. To prevent detection by enemies,\n"
-            "it hides itself by flapping up a cloud of\n"
-            "desert sand."),
+            "singing. To prevent detection by\n"
+            "enemies, it hides itself by flapping\n"
+            "up a cloud of desert sand."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 268,
@@ -7580,10 +7626,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 513,
         .description = COMPOUND_STRING(
-            "Cacnea live in deserts with virtually no\n"
-            "rainfall. It battles by swinging its thick,\n"
-            "spiked arms. Once a year, a yellow flower\n"
-            "blooms."),
+            "Cacnea live in deserts with virtually\n"
+            "no rainfall. It battles by swinging its\n"
+            "thick, spiked arms. Once a year, a\n"
+            "yellow flower blooms."),
         .pokemonScale = 455,
         .pokemonOffset = 20,
         .trainerScale = 256,
@@ -7660,8 +7706,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 774,
         .description = COMPOUND_STRING(
             "After spending thousands of years in\n"
-            "harsh deserts, its blood transformed into\n"
-            "the same substances as sand. It is\n"
+            "harsh deserts, its blood transformed\n"
+            "into the same substances as sand. It is\n"
             "nocturnal, so it hunts at night."),
         .pokemonScale = 327,
         .pokemonOffset = 5,
@@ -7742,9 +7788,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 12,
         .description = COMPOUND_STRING(
             "A Pokémon that has wings like cottony\n"
-            "clouds. After enduring winter, in which\n"
-            "little food is available, Swablu flocks\n"
-            "move closer to towns in the spring."),
+            "clouds. After enduring winter, in\n"
+            "which little food is available,\n"
+            "Swablu flocks move closer to towns in\n"
+            "the spring."),
         .pokemonScale = 422,
         .pokemonOffset = -8,
         .trainerScale = 256,
@@ -7817,8 +7864,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "It hums in a beautiful soprano voice.\n"
             "It flies among white clouds in the blue\n"
-            "sky. It launches intensely hot fireballs\n"
-            "from its mouth."),
+            "sky. It launches intensely hot\n"
+            "fireballs from its mouth."),
         .pokemonScale = 327,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -7893,9 +7940,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 206,
         .description = COMPOUND_STRING(
             "It sings with a voice that is even more\n"
-            "beautiful than before it Mega Evolved.\n"
-            "Its feathers became larger for protection\n"
-            "and glimmer with an iridescent sheen."),
+            "beautiful than before it Mega\n"
+            "Evolved. Its feathers became larger\n"
+            "for protection and glimmer with an\n"
+            "iridescent sheen."),
         .pokemonScale = 327,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -7966,10 +8014,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 13,
         .weight = 403,
         .description = COMPOUND_STRING(
-            "When it battles, it stands on its hind legs\n"
-            "and attacks with its sharply clawed\n"
-            "forelegs. Its fur bristles if it encounters\n"
-            "any Seviper."),
+            "When it battles, it stands on its hind\n"
+            "legs and attacks with its sharply\n"
+            "clawed forelegs. Its fur bristles if\n"
+            "it encounters any Seviper."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -8043,10 +8091,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 27,
         .weight = 525,
         .description = COMPOUND_STRING(
-            "Seviper and Zangoose are eternal rivals.\n"
-            "It counters a Zangoose's dazzling agility\n"
-            "with its swordlike tail, which also oozes\n"
-            "a horrible poison."),
+            "Seviper and Zangoose are eternal\n"
+            "rivals. It counters a Zangoose's\n"
+            "dazzling agility with its swordlike\n"
+            "tail, which also oozes a horrible\n"
+            "poison."),
         .pokemonScale = 275,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -8205,10 +8254,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 1540,
         .description = COMPOUND_STRING(
-            "Solar energy is the source of this \n"
-            "Pokémon's power. On sunny days, groups of\n"
-            "Solrock line up facing the sun and absorb\n"
-            "its light."),
+            "Solar energy is the source of this\n"
+            "Pokémon's power. On sunny days,\n"
+            "groups of Solrock line up facing the\n"
+            "sun and absorb its light."),
         .pokemonScale = 328,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -8282,8 +8331,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 19,
         .description = COMPOUND_STRING(
             "Its body is covered with a slimy film.\n"
-            "The film acts as a barrier to prevent germs\n"
-            "in muddy water from entering the\n"
+            "The film acts as a barrier to prevent\n"
+            "germs in muddy water from entering the\n"
             "Barboach's body."),
         .pokemonScale = 581,
         .pokemonOffset = -3,
@@ -8365,10 +8414,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 9,
         .weight = 236,
         .description = COMPOUND_STRING(
-            "Mysteriously, it can foretell earthquakes.\n"
-            "In the daytime, it sleeps in mud at the\n"
-            "bottom of a pond. When it awakens, it\n"
-            "continually feeds throughout the night."),
+            "Mysteriously, it can foretell\n"
+            "earthquakes. In the daytime, it\n"
+            "sleeps in mud at the bottom of a pond.\n"
+            "When it awakens, it continually feeds\n"
+            "throughout the night."),
         .pokemonScale = 317,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -8444,10 +8494,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 115,
         .description = COMPOUND_STRING(
-            "Once it grips prey with its large pincers,\n"
-            "it will never let go, no matter what.\n"
-            "It is a hardy Pokémon that can thrive\n"
-            "in any environment."),
+            "Once it grips prey with its large\n"
+            "pincers, it will never let go, no matter\n"
+            "what. It is a hardy Pokémon that can\n"
+            "thrive in any environment."),
         .pokemonScale = 484,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -8517,10 +8567,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 11,
         .weight = 328,
         .description = COMPOUND_STRING(
-            "A brutish Pokémon that loves to battle.\n"
-            "A veteran Crawdaunt that has prevailed in\n"
-            "hundreds of battles has giant pincers\n"
-            "marked with countless scars."),
+            "A brutish Pokémon that loves to\n"
+            "battle. A veteran Crawdaunt that has\n"
+            "prevailed in hundreds of battles has\n"
+            "giant pincers marked with countless\n"
+            "scars."),
         .pokemonScale = 365,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -8589,10 +8640,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 5,
         .weight = 215,
         .description = COMPOUND_STRING(
-            "A Baltoy moves by spinning on its single\n"
-            "foot. It has been depicted in murals \n"
-            "adorning the walls of a once-bustling city\n"
-            "in an ancient age."),
+            "A Baltoy moves by spinning on its\n"
+            "single foot. It has been depicted in\n"
+            "murals adorning the walls of a\n"
+            "once-bustling city in an ancient age."),
         .pokemonScale = 457,
         .pokemonOffset = 21,
         .trainerScale = 256,
@@ -8663,10 +8714,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 1080,
         .description = COMPOUND_STRING(
-            "A Claydol sleeps while hovering in midair.\n"
-            "Its arms are separate from its body.\n"
-            "They are kept floating by the Pokémon's\n"
-            "manipulation of psychic power."),
+            "A Claydol sleeps while hovering in\n"
+            "midair. Its arms are separate from its\n"
+            "body. They are kept floating by the\n"
+            "Pokémon's manipulation of psychic\n"
+            "power."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 280,
@@ -8744,10 +8796,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 10,
         .weight = 238,
         .description = COMPOUND_STRING(
-            "It disguises itself as seaweed by making\n"
-            "its tentacles sway. Unsuspecting prey\n"
-            "that come too close are swallowed whole.\n"
-            "It became extinct 100 million years ago."),
+            "It disguises itself as seaweed by\n"
+            "making its tentacles sway.\n"
+            "Unsuspecting prey that come too close\n"
+            "are swallowed whole. It became\n"
+            "extinct 100 million years ago."),
         .pokemonScale = 305,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -8823,9 +8876,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 604,
         .description = COMPOUND_STRING(
             "It drags its heavy body along the\n"
-            "seafloor. It makes its nest in the shallows\n"
-            "of warm seas. Cradily can be seen on\n"
-            "beaches when the tide goes out."),
+            "seafloor. It makes its nest in the\n"
+            "shallows of warm seas. Cradily can be\n"
+            "seen on beaches when the tide goes\n"
+            "out."),
         .pokemonScale = 267,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -8901,10 +8955,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 7,
         .weight = 125,
         .description = COMPOUND_STRING(
-            "It was resurrected from a fossil using the\n"
-            "power of science. It swims by undulating\n"
-            "the eight wings at its sides. They were\n"
-            "feet that adapted to life in the sea."),
+            "It was resurrected from a fossil using\n"
+            "the power of science. It swims by\n"
+            "undulating the eight wings at its\n"
+            "sides. They were feet that adapted to\n"
+            "life in the sea."),
         .pokemonScale = 296,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -8980,10 +9035,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 682,
         .description = COMPOUND_STRING(
-            "Armaldo usually lives on land. However,\n"
-            "when it hunts for prey, it dives beneath\n"
-            "the ocean. It swims around using its two\n"
-            "large wings."),
+            "Armaldo usually lives on land.\n"
+            "However, when it hunts for prey, it\n"
+            "dives beneath the ocean. It swims\n"
+            "around using its two large wings."),
         .pokemonScale = 312,
         .pokemonOffset = 3,
         .trainerScale = 271,
@@ -9135,8 +9190,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 62,
         .weight = 1620,
         .description = COMPOUND_STRING(
-            "It is said to live at the bottom of\n"
-            "large lakes. Considered to be the most\n"
+            "It is said to live at the bottom of large\n"
+            "lakes. Considered to be the most\n"
             "beautiful of all Pokémon, it has been\n"
             "depicted in paintings and statues."),
         .pokemonScale = 256,
@@ -9225,9 +9280,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 8,
         .description = COMPOUND_STRING(
             "It alters its form depending on the\n"
-            "weather. Changes in the climate such as\n"
-            "the temperature and humidity appear to\n"
-            "affect its cellular structure."),
+            "weather. Changes in the climate such\n"
+            "as the temperature and humidity\n"
+            "appear to affect its cellular\n"
+            "structure."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -9303,10 +9359,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 3,
         .weight = 8,
         .description = COMPOUND_STRING(
-            "Castform takes this form on bright days.\n"
-            "In an experiment where is was placed in\n"
-            "front of a heater, it didn't change to this\n"
-            "form. Its body is warm and toasty."),
+            "Castform takes this form on bright\n"
+            "days. In an experiment where is was\n"
+            "placed in front of a heater, it didn't\n"
+            "change to this form. Its body is warm\n"
+            "and toasty."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -9384,10 +9441,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 3,
         .weight = 8,
         .description = COMPOUND_STRING(
-            "This is Castform's form while it's raining.\n"
-            "In an experiment where it was placed in a\n"
-            "shower, it didn't change to this form. Its\n"
-            "body is soft, slightly swollen with water."),
+            "This is Castform's form while it's\n"
+            "raining. In an experiment where it was\n"
+            "placed in a shower, it didn't change to\n"
+            "this form. Its body is soft, slightly\n"
+            "swollen with water."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -9465,9 +9523,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 8,
         .description = COMPOUND_STRING(
             "This is Castform's form in a hailstorm.\n"
-            "In an experiment where it was placed\n"
-            "in a freezer, it didn't change to this form.\n"
-            "Its cold skin is as smooth as ice."),
+            "In an experiment where it was placed in\n"
+            "a freezer, it didn't change to this\n"
+            "form. Its cold skin is as smooth as ice."),
         .pokemonScale = 435,
         .pokemonOffset = -5,
         .trainerScale = 256,
@@ -9547,10 +9605,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 10,
         .weight = 220,
         .description = COMPOUND_STRING(
-            "A Pokémon that has the ability to alter its\n"
-            "body colors to match its surroundings.\n"
-            "A Kecleon reverts to its original colors if\n"
-            "it is startled."),
+            "A Pokémon that has the ability to alter\n"
+            "its body colors to match its\n"
+            "surroundings. A Kecleon reverts to its\n"
+            "original colors if it is startled."),
         .pokemonScale = 316,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -9626,9 +9684,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 23,
         .description = COMPOUND_STRING(
             "This Pokémon roams about deep in the\n"
-            "night seeking such negative emotions as\n"
-            "grudges and envy. It retreats to its nest\n"
-            "when the sun begins to rise."),
+            "night seeking such negative emotions\n"
+            "as grudges and envy. It retreats to its\n"
+            "nest when the sun begins to rise."),
         .pokemonScale = 440,
         .pokemonOffset = 20,
         .trainerScale = 256,
@@ -9706,9 +9764,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 125,
         .description = COMPOUND_STRING(
             "An abandoned plush doll became this\n"
-            "Pokémon. They are said to live in garbage\n"
-            "dumps and wander about in search of the\n"
-            "children that threw them away."),
+            "Pokémon. They are said to live in\n"
+            "garbage dumps and wander about in\n"
+            "search of the children that threw\n"
+            "them away."),
         .pokemonScale = 262,
         .pokemonOffset = 9,
         .trainerScale = 256,
@@ -9863,10 +9922,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 150,
         .description = COMPOUND_STRING(
-            "A glare from its single scarlet eye makes\n"
-            "even burly grown-ups freeze in utter fear.\n"
-            "It is a nocturnal Pokémon that roams\n"
-            "about under the cloak of darkness."),
+            "A glare from its single scarlet eye\n"
+            "makes even burly grown-ups freeze in\n"
+            "utter fear. It is a nocturnal Pokémon\n"
+            "that roams about under the cloak of\n"
+            "darkness."),
         .pokemonScale = 406,
         .pokemonOffset = -4,
         .trainerScale = 256,
@@ -9941,10 +10001,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 306,
         .description = COMPOUND_STRING(
-            "It is thought that its body is hollow with\n"
-            "only a spectral ball of fire burning inside.\n"
-            "However, no one has been able to\n"
-            "confirm this theory as fact."),
+            "It is thought that its body is hollow\n"
+            "with only a spectral ball of fire\n"
+            "burning inside. However, no one has\n"
+            "been able to confirm this theory as\n"
+            "fact."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 299,
@@ -10028,10 +10089,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 22,
         .weight = 1066,
         .description = COMPOUND_STRING(
-            "This feared Pokémon is said to travel to\n"
-            "worlds unknown. Some even believe that\n"
-            "it takes lost spirits into its pliant body\n"
-            "and guides them home."),
+            "This feared Pokémon is said to travel\n"
+            "to worlds unknown. Some even believe\n"
+            "that it takes lost spirits into its\n"
+            "pliant body and guides them home."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 348,
@@ -10111,9 +10172,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 1000,
         .description = COMPOUND_STRING(
             "It flies by flapping its broad leaves.\n"
-            "The bunch of fruit that grows around its\n"
-            "neck is deliciously sweet. In the spring,\n"
-            "it scatters pollen from its neck."),
+            "The bunch of fruit that grows around\n"
+            "its neck is deliciously sweet. In the\n"
+            "spring, it scatters pollen from its\n"
+            "neck."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 344,
@@ -10184,10 +10246,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 2,
         .weight = 6,
         .description = COMPOUND_STRING(
-            "There is an orb inside its mouth.\n"
-            "When it hops, the orb bounces all\n"
-            "over and makes a ringing sound.\n"
-            "It can cry for an awfully long time."),
+            "There is an orb inside its mouth. When\n"
+            "it hops, the orb bounces all over and\n"
+            "makes a ringing sound. It can cry for an\n"
+            "awfully long time."),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,
@@ -10267,10 +10329,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 10,
         .description = COMPOUND_STRING(
-            "They fly about very actively when the hot\n"
-            "season arrives. They communicate among\n"
-            "themselves using seven different and\n"
-            "distinguishing cries."),
+            "They fly about very actively when the\n"
+            "hot season arrives. They communicate\n"
+            "among themselves using seven\n"
+            "different and distinguishing cries."),
         .pokemonScale = 505,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -10358,9 +10420,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 80,
         .description = COMPOUND_STRING(
             "It vibrates its entire body to attack in\n"
-            "all directions using sound waves. Any who\n"
-            "hear the vibrations get so confused, they\n"
-            "forget who they are."),
+            "all directions using sound waves. Any\n"
+            "who hear the vibrations get so\n"
+            "confused, they forget who they are."),
         .frontPic = gMonFrontPic_ChimechoMega,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -10420,10 +10482,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 470,
         .description = COMPOUND_STRING(
-            "It sharply senses even subtle changes in\n"
-            "the sky and the land to predict natural\n"
-            "disasters. It is a long-lived Pokémon that\n"
-            "has a life-span of 100 years."),
+            "It sharply senses even subtle changes\n"
+            "in the sky and the land to predict\n"
+            "natural disasters. It is a long-lived\n"
+            "Pokémon that has a life-span of 100\n"
+            "years."),
         .pokemonScale = 301,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -10499,10 +10562,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 490,
         .description = COMPOUND_STRING(
-            "As the energy of Mega Evolution fills it,\n"
-            "its fur bristles. What you see on its back\n"
-            "are not true wings, and this Pokémon isn't\n"
-            "able to fly."),
+            "As the energy of Mega Evolution fills\n"
+            "it, its fur bristles. What you see on its\n"
+            "back are not true wings, and this\n"
+            "Pokémon isn't able to fly."),
         .pokemonScale = 301,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -10576,9 +10639,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 490,
         .description = COMPOUND_STRING(
             "Using fur that it has made into sharp,\n"
-            "clawlike shapes, it cuts down foes with\n"
-            "a single blow. This is an act of kindness\n"
-            "to keep them from suffering."),
+            "clawlike shapes, it cuts down foes\n"
+            "with a single blow. This is an act of\n"
+            "kindness to keep them from suffering."),
         .frontPic = gMonFrontPic_AbsolMegaZ,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
@@ -10638,9 +10701,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 168,
         .description = COMPOUND_STRING(
             "They tend to move about in groups of\n"
-            "around five Snorunt. In snowy regions,\n"
-            "it is said that when they are seen late at\n"
-            "night, snowfall will arrive by morning."),
+            "around five Snorunt. In snowy\n"
+            "regions, it is said that when they are\n"
+            "seen late at night, snowfall will\n"
+            "arrive by morning."),
         .pokemonScale = 380,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -10717,10 +10781,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 15,
         .weight = 2565,
         .description = COMPOUND_STRING(
-            "A Glalie has the power to instantaneously\n"
-            "freeze moisture in the atmosphere.\n"
-            "A dazzling cloud of diamondlike ice\n"
-            "crystals forms around its body."),
+            "A Glalie has the power to\n"
+            "instantaneously freeze moisture in\n"
+            "the atmosphere. A dazzling cloud of\n"
+            "diamondlike ice crystals forms\n"
+            "around its body."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 344,
@@ -10794,9 +10859,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 21,
         .weight = 3502,
         .description = COMPOUND_STRING(
-            "The power of Mega Evolution was so strong\n"
-            "that it smashed Glalie's jaw. Its inability\n"
-            "to eat very well leaves Glalie irritated."),
+            "The power of Mega Evolution was so\n"
+            "strong that it smashed Glalie's jaw.\n"
+            "Its inability to eat very well leaves\n"
+            "Glalie irritated."),
         .pokemonScale = 256,
         .pokemonOffset = 3,
         .trainerScale = 344,
@@ -10864,10 +10930,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 13,
         .weight = 266,
         .description = COMPOUND_STRING(
-            "When it finds people or Pokémon it likes,\n"
-            "it freezes them and takes them to its\n"
-            "chilly den, where they become its\n"
-            "decorations."),
+            "When it finds people or Pokémon it\n"
+            "likes, it freezes them and takes them\n"
+            "to its chilly den, where they become\n"
+            "its decorations."),
         .pokemonScale = 272,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -10939,10 +11005,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 26,
         .weight = 296,
         .description = COMPOUND_STRING(
-            "This Pokémon can use eerie cold\n"
-            "air imbued with ghost energy to\n"
-            "freeze even insubstantial things,\n"
-            "such as flames or the wind."),
+            "This Pokémon can use eerie cold air\n"
+            "imbued with ghost energy to freeze\n"
+            "even insubstantial things, such as\n"
+            "flames or the wind."),
         .frontPic = gMonFrontPic_FroslassMega,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
@@ -11001,10 +11067,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 8,
         .weight = 395,
         .description = COMPOUND_STRING(
-            "It is completely covered with plushy fur.\n"
-            "As a result, it never feels the cold even\n"
-            "when it is rolling about on ice floes or\n"
-            "diving in the sea."),
+            "It is completely covered with plushy\n"
+            "fur. As a result, it never feels the\n"
+            "cold even when it is rolling about on\n"
+            "ice floes or diving in the sea."),
         .pokemonScale = 315,
         .pokemonOffset = 16,
         .trainerScale = 256,
@@ -11080,10 +11146,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 11,
         .weight = 876,
         .description = COMPOUND_STRING(
-            "Sealeo live in herds on ice floes. Using its\n"
-            "powerful flippers, it shatters ice.\n"
-            "It dives into the sea to hunt prey five\n"
-            "times a day."),
+            "Sealeo live in herds on ice floes.\n"
+            "Using its powerful flippers, it\n"
+            "shatters ice. It dives into the sea to\n"
+            "hunt prey five times a day."),
         .pokemonScale = 338,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -11160,10 +11226,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 14,
         .weight = 1506,
         .description = COMPOUND_STRING(
-            "To protect its herd, the leader battles\n"
-            "anything that invades its territory, even\n"
-            "at the cost of its life. Its tusks may snap\n"
-            "off in battle."),
+            "To protect its herd, the leader\n"
+            "battles anything that invades its\n"
+            "territory, even at the cost of its\n"
+            "life. Its tusks may snap off in battle."),
         .pokemonScale = 316,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -11233,10 +11299,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 525,
         .description = COMPOUND_STRING(
-            "A Clamperl slams its shell closed on prey\n"
-            "to prevent escape. The pearl it creates\n"
-            "upon evolution is said to be infused with\n"
-            "a mysterious energy."),
+            "A Clamperl slams its shell closed on\n"
+            "prey to prevent escape. The pearl it\n"
+            "creates upon evolution is said to be\n"
+            "infused with a mysterious energy."),
         .pokemonScale = 691,
         .pokemonOffset = 22,
         .trainerScale = 256,
@@ -11310,9 +11376,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 270,
         .description = COMPOUND_STRING(
             "To withstand the crushing pressure of\n"
-            "water deep under the sea, its spine is very\n"
-            "thick and sturdy. Its tail, which is shaped\n"
-            "like a small fish, has eyes that light up."),
+            "water deep under the sea, its spine is\n"
+            "very thick and sturdy. Its tail, which\n"
+            "is shaped like a small fish, has eyes\n"
+            "that light up."),
         .pokemonScale = 307,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -11379,10 +11446,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 18,
         .weight = 226,
         .description = COMPOUND_STRING(
-            "A Gorebyss siphons the body fluids of prey\n"
-            "through its thin, tubular mouth. Its light\n"
-            "pink body color turns vivid when it\n"
-            "finishes feeding."),
+            "A Gorebyss siphons the body fluids of\n"
+            "prey through its thin, tubular mouth.\n"
+            "Its light pink body color turns vivid\n"
+            "when it finishes feeding."),
         .pokemonScale = 278,
         .pokemonOffset = 5,
         .trainerScale = 256,
@@ -11452,10 +11519,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 10,
         .weight = 234,
         .description = COMPOUND_STRING(
-            "A Pokémon that was once believed to have\n"
-            "been extinct. The species has not changed\n"
-            "its form for 100 million years. It walks on\n"
-            "the seafloor using its pectoral fins."),
+            "A Pokémon that was once believed to\n"
+            "have been extinct. The species has not\n"
+            "changed its form for 100 million\n"
+            "years. It walks on the seafloor using\n"
+            "its pectoral fins."),
         .pokemonScale = 316,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -11539,9 +11607,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 87,
         .description = COMPOUND_STRING(
             "Luvdisc make the branches of Corsola\n"
-            "their nests. There is a custom from long\n"
-            "ago of giving a Luvdisc as a gift to\n"
-            "express one's feelings of love."),
+            "their nests. There is a custom from\n"
+            "long ago of giving a Luvdisc as a gift\n"
+            "to express one's feelings of love."),
         .pokemonScale = 371,
         .pokemonOffset = 2,
         .trainerScale = 256,
@@ -11611,10 +11679,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 421,
         .description = COMPOUND_STRING(
-            "Although it is small, this Pokémon is very\n"
-            "powerful because its body is a bundle of\n"
-            "muscles. It launches head-butts with its\n"
-            "ironlike skull."),
+            "Although it is small, this Pokémon is\n"
+            "very powerful because its body is a\n"
+            "bundle of muscles. It launches\n"
+            "head-butts with its ironlike skull."),
         .pokemonScale = 448,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -11683,10 +11751,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 11,
         .weight = 1105,
         .description = COMPOUND_STRING(
-            "It hardly eats while it awaits evolution.\n"
-            "It becomes hardier by enduring hunger.\n"
-            "Its shell peels off the instant it begins\n"
-            "to evolve."),
+            "It hardly eats while it awaits\n"
+            "evolution. It becomes hardier by\n"
+            "enduring hunger. Its shell peels off\n"
+            "the instant it begins to evolve."),
         .pokemonScale = 311,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -11761,9 +11829,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 1026,
         .description = COMPOUND_STRING(
             "After many long years, its cellular\n"
-            "structure underwent a sudden mutation to\n"
-            "grow wings. When angered, it loses all\n"
-            "thought and rampages out of control."),
+            "structure underwent a sudden\n"
+            "mutation to grow wings. When angered,\n"
+            "it loses all thought and rampages out\n"
+            "of control."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -11838,10 +11907,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 18,
         .weight = 1126,
         .description = COMPOUND_STRING(
-            "Mega Evolution fuels its brutality, and it\n"
-            "may even turn on the Trainer who raised it.\n"
-            "It's been dubbed the blood-soaked.\n"
-            "crescent."),
+            "Mega Evolution fuels its brutality,\n"
+            "and it may even turn on the Trainer who\n"
+            "raised it. It's been dubbed the\n"
+            "blood-soaked. crescent."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,
@@ -11911,10 +11980,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 952,
         .description = COMPOUND_STRING(
-            "When Beldum gather in a swarm, they move\n"
-            "in perfect unison as if they were but one\n"
-            "Pokémon. They communicate with each other\n"
-            "using brain waves."),
+            "When Beldum gather in a swarm, they\n"
+            "move in perfect unison as if they were\n"
+            "but one Pokémon. They communicate\n"
+            "with each other using brain waves."),
         .pokemonScale = 414,
         .pokemonOffset = -1,
         .trainerScale = 256,
@@ -11985,9 +12054,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 2025,
         .description = COMPOUND_STRING(
             "The claws tipping its arms pack the\n"
-            "destructive power to tear through thick\n"
-            "iron sheets as if they were silk. It flies\n"
-            "at over 60 miles per hour."),
+            "destructive power to tear through\n"
+            "thick iron sheets as if they were silk.\n"
+            "It flies at over 60 miles per hour."),
         .pokemonScale = 256,
         .pokemonOffset = 6,
         .trainerScale = 256,
@@ -12061,10 +12130,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 16,
         .weight = 5500,
         .description = COMPOUND_STRING(
-            "Metagross has four brains that are joined\n"
-            "by a complex neural network. As a result of\n"
-            "integration, this Pokémon is smarter than\n"
-            "a supercomputer."),
+            "Metagross has four brains that are\n"
+            "joined by a complex neural network.\n"
+            "As a result of integration, this\n"
+            "Pokémon is smarter than a\n"
+            "supercomputer."),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 447,
@@ -12140,7 +12210,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .description = COMPOUND_STRING(
             "When it knows it can't win, it digs the\n"
             "claws on its legs into its opponent and\n"
-            "starts the countdown to a big explosion."),
+            "starts the countdown to a big\n"
+            "explosion."),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 447,
@@ -12216,10 +12287,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 17,
         .weight = 2300,
         .description = COMPOUND_STRING(
-            "A Pokémon that is made entirely of rocks\n"
-            "and boulders. If parts of its body chip off\n"
-            "in battle, Regirock repairs itself by\n"
-            "adding new rocks."),
+            "A Pokémon that is made entirely of\n"
+            "rocks and boulders. If parts of its\n"
+            "body chip off in battle, Regirock\n"
+            "repairs itself by adding new rocks."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 309,
@@ -12295,10 +12366,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 18,
         .weight = 1750,
         .description = COMPOUND_STRING(
-            "Its entire body is made of Antarctic ice.\n"
-            "After extensive studies, researchers\n"
-            "believe the ice was formed during an\n"
-            "ice age."),
+            "Its entire body is made of Antarctic\n"
+            "ice. After extensive studies,\n"
+            "researchers believe the ice was\n"
+            "formed during an ice age."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 301,
@@ -12375,10 +12446,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 19,
         .weight = 2050,
         .description = COMPOUND_STRING(
-            "Its body is harder than any other kind of\n"
-            "metal. The body metal is composed of a\n"
-            "mysterious substance. Not only is it hard,\n"
-            "it shrinks and stretches flexibly."),
+            "Its body is harder than any other kind\n"
+            "of metal. The body metal is composed\n"
+            "of a mysterious substance. Not only is\n"
+            "it hard, it shrinks and stretches\n"
+            "flexibly."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 359,
@@ -12455,9 +12527,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 400,
         .description = COMPOUND_STRING(
             "They make a small herd of only several\n"
-            "members. They rarely make contact with\n"
-            "people or other Pokémon. They disappear\n"
-            "if they sense enemies."),
+            "members. They rarely make contact\n"
+            "with people or other Pokémon. They\n"
+            "disappear if they sense enemies."),
         .pokemonScale = 304,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -12534,9 +12606,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 520,
         .description = COMPOUND_STRING(
             "Its body is smaller than Mega Latios's\n"
-            "body. It is more agile and can make very\n"
-            "sharp turns. When it Mega Evolves, its\n"
-            "defensive strength grows substantially."),
+            "body. It is more agile and can make\n"
+            "very sharp turns. When it Mega\n"
+            "Evolves, its defensive strength\n"
+            "grows substantially."),
         .pokemonScale = 304,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -12613,10 +12686,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 20,
         .weight = 600,
         .description = COMPOUND_STRING(
-            "Even in hiding, it can detect the locations\n"
-            "of others and sense their emotions since\n"
-            "it has telepathy. Its intelligence allows\n"
-            "it to understand human languages."),
+            "Even in hiding, it can detect the\n"
+            "locations of others and sense their\n"
+            "emotions since it has telepathy. Its\n"
+            "intelligence allows it to understand\n"
+            "human languages."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 294,
@@ -12693,9 +12767,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 700,
         .description = COMPOUND_STRING(
             "It's larger than Mega Latias, and can\n"
-            "achieve higher speeds in flight.\n"
-            "This Pokémon can use its speed in battle\n"
-            "to unleash a flurry of attacks."),
+            "achieve higher speeds in flight. This\n"
+            "Pokémon can use its speed in battle to\n"
+            "unleash a flurry of attacks."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 294,
@@ -12772,10 +12846,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 45,
         .weight = 3520,
         .description = COMPOUND_STRING(
-            "Kyogre has appeared in mythology as the\n"
-            "creator of the sea. After long years of\n"
-            "feuding with Groudon, it took to sleep at\n"
-            "the bottom of the sea."),
+            "Kyogre has appeared in mythology as\n"
+            "the creator of the sea. After long\n"
+            "years of feuding with Groudon, it took\n"
+            "to sleep at the bottom of the sea."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 614,
@@ -12847,8 +12921,8 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 98,
         .weight = 4300,
         .description = COMPOUND_STRING(
-            "When Kyogre roared, water poured forth\n"
-            "and the seas spread outward.\n"
+            "When Kyogre roared, water poured\n"
+            "forth and the seas spread outward.\n"
             "Dark clouds enshrouded the world,\n"
             "and the deluge fell upon all…"),
         .pokemonScale = 256,
@@ -12927,10 +13001,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 35,
         .weight = 9500,
         .description = COMPOUND_STRING(
-            "Groudon has appeared in mythology as the\n"
-            "creator of the land. It sleeps in magma\n"
-            "underground and is said to make volcanoes\n"
-            "erupt on awakening."),
+            "Groudon has appeared in mythology as\n"
+            "the creator of the land. It sleeps in\n"
+            "magma underground and is said to make\n"
+            "volcanoes erupt on awakening."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 515,
@@ -13002,10 +13076,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 50,
         .weight = 9997,
         .description = COMPOUND_STRING(
-            "When Groudon howled, the earth swelled and\n"
-            "the land grew wide. The sun blazed atop\n"
-            "and all the world around the creature\n"
-            "was enveloped in incandescent heat."),
+            "When Groudon howled, the earth\n"
+            "swelled and the land grew wide. The\n"
+            "sun blazed atop and all the world\n"
+            "around the creature was enveloped in\n"
+            "incandescent heat."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 515,
@@ -13084,9 +13159,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 2065,
         .description = COMPOUND_STRING(
             "A Pokémon that flies endlessly in the\n"
-            "ozone layer. It is said it would descend\n"
-            "to the ground if Kyogre and Groudon\n"
-            "were to fight."),
+            "ozone layer. It is said it would\n"
+            "descend to the ground if Kyogre and\n"
+            "Groudon were to fight."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 448,
@@ -13161,10 +13236,11 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 108,
         .weight = 3920,
         .description = COMPOUND_STRING(
-            "Particles stream from the filaments that\n"
-            "extend from its jaw. They can control the\n"
-            "density and humidity of the air, allowing\n"
-            "Rayquaza to manipulate the weather."),
+            "Particles stream from the filaments\n"
+            "that extend from its jaw. They can\n"
+            "control the density and humidity of\n"
+            "the air, allowing Rayquaza to\n"
+            "manipulate the weather."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 448,
@@ -13244,10 +13320,10 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 3,
         .weight = 11,
         .description = COMPOUND_STRING(
-            "Jirachi is said to make wishes come true.\n"
-            "While it sleeps, a tough crystalline shell\n"
-            "envelops the body to protect it from\n"
-            "enemies."),
+            "Jirachi is said to make wishes come\n"
+            "true. While it sleeps, a tough\n"
+            "crystalline shell envelops the body\n"
+            "to protect it from enemies."),
         .pokemonScale = 608,
         .pokemonOffset = -8,
         .trainerScale = 256,
@@ -13335,9 +13411,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 608,
         .description = COMPOUND_STRING(
             "Deoxys emerged from a virus that came\n"
-            "from space. It is highly intelligent and\n"
-            "can shoot lasers from the crystalline\n"
-            "organ on its chest."),
+            "from space. It is highly intelligent\n"
+            "and can shoot lasers from the\n"
+            "crystalline organ on its chest."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 290,
@@ -13572,9 +13648,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .weight = 608,
         .description = COMPOUND_STRING(
             "A Pokémon that mutated from an\n"
-            "extraterrestrial virus exposed to a laser\n"
-            "beam. Its body is configured for superior \n"
-            "agility and speed."),
+            "extraterrestrial virus exposed to a\n"
+            "laser beam. Its body is configured for\n"
+            "superior agility and speed."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 290,
