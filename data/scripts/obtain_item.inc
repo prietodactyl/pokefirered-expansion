@@ -151,8 +151,9 @@ EventScript_FoundTMHM::
 	return
 
 EventScript_FoundItem::
-	message Text_FoundOneItem
-	return
+    call_if_eq VAR_0x8005, 1, EventScript_FoundSingleItem
+    call_if_ne VAR_0x8005, 1, EventScript_FoundMultipleFindItems
+    return
 
 EventScript_NoRoomToPickUpItem::
 	msgbox Text_ObtainedTheX
@@ -197,6 +198,11 @@ EventScript_PickedUpHiddenItem::
 EventScript_FoundSingleItem::
 	message Text_FoundOneItem
 	return
+	
+EventScript_FoundMultipleFindItems::
+    buffernumberstring STR_VAR_1, VAR_0x8005
+    message Text_FoundXItems
+    return
 
 EventScript_FoundCoins::
 	buffernumberstring STR_VAR_1, VAR_0x8006
