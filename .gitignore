@@ -97,3 +97,8 @@ Token.txt
 *.ss1
 *.ss2
 src/oak_speech.txt
+
+# Backups locales de wild_encounters
+*.orig
+*.bak
+tools/add_time_encounters.py

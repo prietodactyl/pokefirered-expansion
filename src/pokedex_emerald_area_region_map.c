@@ -18,6 +18,7 @@ void LoadPokedexAreaMapGfx(const struct PokedexAreaMapTemplate *template)
     enum RegionMapType regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
     u8 mode;
     void *tilemap;
+    FreePokedexAreaMapBgNum();
     sPokedexAreaMapBgNum = Alloc(sizeof(sPokedexAreaMapBgNum));
     mode = template->mode;
 

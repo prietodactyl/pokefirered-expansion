@@ -64,7 +64,7 @@
 #define MAX_AREA_MARKERS 32 // Maximum number of circular spot highlights
 
 #define LABEL_WINDOW_BG 1
-#define NUM_LABEL_WINDOWS 2
+#define NUM_LABEL_WINDOWS 3
 
 #define AREA_LIST_WINDOW_BG 0
 #define AREA_LIST_VISIBLE_COUNT 9
@@ -73,7 +73,8 @@
 enum PokedexAreaLabels
 {
     DEX_AREA_LABEL_TIME_OF_DAY,
-    DEX_AREA_LABEL_AREA_UNKNOWN
+    DEX_AREA_LABEL_AREA_UNKNOWN,
+    DEX_AREA_LABEL_LIST_TOGGLE
 };
 
 struct OverworldArea
@@ -149,6 +150,7 @@ static void ShowEncounterInfoLabel(void);
 static void ShowAreaUnknownLabel(void);
 static void PrintAreaLabelText(const u8 *text, enum PokedexAreaLabels labelId, int textXPos);
 static void ClearAreaWindowLabel(enum PokedexAreaLabels labelId);
+static void ShowEncounterInfoLabelForList(void);
 
 bool32 ShouldShowAreaUnknownLabel(void);
 
@@ -248,7 +250,7 @@ static const struct WindowTemplate sTimeOfDayWindowLabelTemplates[] =
     [DEX_AREA_LABEL_TIME_OF_DAY] =
     {
         .bg = LABEL_WINDOW_BG,
-        .tilemapLeft = 22,
+        .tilemapLeft = 14,
         .tilemapTop = 18,
         .width = 8,
         .height = 2,
@@ -259,12 +261,23 @@ static const struct WindowTemplate sTimeOfDayWindowLabelTemplates[] =
     [DEX_AREA_LABEL_AREA_UNKNOWN] =
     {
         .bg = LABEL_WINDOW_BG,
-        .tilemapLeft = 12,
+        .tilemapLeft = 4,
         .tilemapTop = 18,
         .width = 10,
         .height = 2,
         .paletteNum = 0,
         .baseBlock = 0x240
+    },
+
+    [DEX_AREA_LABEL_LIST_TOGGLE] =
+    {
+        .bg = LABEL_WINDOW_BG,
+        .tilemapLeft = 22,
+        .tilemapTop = 18,
+        .width = 8,
+        .height = 2,
+        .paletteNum = 0,
+        .baseBlock = 0x2C0
     }
 };
 
@@ -669,6 +682,27 @@ static const u8 *GetTimeOfDayTextWithButton(enum TimeOfDay timeOfDay)
     }
 }
 
+static const u8 *GetTimeOfDayTextWithButtonList(enum TimeOfDay timeOfDay)
+{
+    static const u8 gText_Morning[] = _("{DPAD_LEFTRIGHT} Morning");
+    static const u8 gText_Day[] = _("{DPAD_LEFTRIGHT} Day");
+    static const u8 gText_Evening[] = _("{DPAD_LEFTRIGHT} Evening");
+    static const u8 gText_Night[] = _("{DPAD_LEFTRIGHT} Night");
+
+    switch (gAreaTimeOfDay)
+    {
+    case TIME_MORNING:
+        return gText_Morning;
+    case TIME_EVENING:
+        return gText_Evening;
+    case TIME_NIGHT:
+        return gText_Night;
+    case TIME_DAY:
+    default:
+        return gText_Day;
+    }
+}
+
 static void AddTimeOfDayLabels(void)
 {
     u32 i;
@@ -689,6 +723,24 @@ static void ShowEncounterInfoLabel(void)
     int stringXPos = GetStringCenterAlignXOffset(FONT_NORMAL, gText_TimeOfDay, 64);
 
     PrintAreaLabelText(gText_TimeOfDay, DEX_AREA_LABEL_TIME_OF_DAY, stringXPos);
+}
+
+static void ShowEncounterInfoLabelForList(void)
+{
+    const u8 *gText_TimeOfDay = GetTimeOfDayTextWithButtonList(gAreaTimeOfDay);
+    int stringXPos = GetStringCenterAlignXOffset(FONT_NORMAL, gText_TimeOfDay, 64);
+
+    PrintAreaLabelText(gText_TimeOfDay, DEX_AREA_LABEL_TIME_OF_DAY, stringXPos);
+}
+
+static void ShowListToggleLabel(bool8 showingList)
+{
+    static const u8 sText_OpenList[] = _("{A_BUTTON} Open List");
+    static const u8 sText_OpenMap[] = _("{A_BUTTON} Open Map");
+    const u8 *text = showingList ? sText_OpenMap : sText_OpenList;
+    int stringXPos = GetStringCenterAlignXOffset(FONT_NORMAL, text, 64);
+
+    PrintAreaLabelText(text, DEX_AREA_LABEL_LIST_TOGGLE, stringXPos);
 }
 
 static void ShowAreaUnknownLabel(void)
@@ -797,6 +849,7 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         {
             AddTimeOfDayLabels();
             ShowEncounterInfoLabel();
+			ShowListToggleLabel(FALSE);
             if (ShouldShowAreaUnknownLabel())
                 ShowAreaUnknownLabel();
             DoScheduledBgTilemapCopiesToVram();
@@ -823,6 +876,7 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
     case 0:
         ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);
         ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
+		ClearAreaWindowLabel(DEX_AREA_LABEL_LIST_TOGGLE);
         ResetSpriteData();
         FreeAllSpritePalettes();
         ResetDrawAreaGlowState();
@@ -854,9 +908,11 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
         StartAreaGlow();
         AddTimeOfDayLabels();
         ShowEncounterInfoLabel();
+		ShowListToggleLabel(FALSE);
         if (ShouldShowAreaUnknownLabel())
             ShowAreaUnknownLabel();
         ShowBg(2);
+        ShowBg(3);
         SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
         break;
     case 6:
@@ -1005,6 +1061,12 @@ static void ShowAreaLocationList(void)
     sPokedexAreaScreen->listWindowActive = TRUE;
     sPokedexAreaScreen->showingList = TRUE;
     ShowBg(AREA_LIST_WINDOW_BG);
+	
+	ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
+	if (OW_TIME_OF_DAY_ENCOUNTERS)
+		ShowEncounterInfoLabelForList();
+	ShowListToggleLabel(TRUE);
+	
     DrawAreaLocationList();
 }
 
@@ -1018,23 +1080,18 @@ static void HideAreaLocationList(void)
         sPokedexAreaScreen->listWindowId = AREA_LIST_WINDOW_ID_UNUSED;
     }
     sPokedexAreaScreen->showingList = FALSE;
+	// Volver a mapa: restaurar hora y cartel a Open List
+	if (OW_TIME_OF_DAY_ENCOUNTERS)
+		ShowEncounterInfoLabel();
+	if (ShouldShowAreaUnknownLabel())
+		ShowAreaUnknownLabel();
+	ShowListToggleLabel(FALSE);
     HideBg(AREA_LIST_WINDOW_BG);
+	SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(13) | BGCNT_16COLOR | BGCNT_TXT256x256);
+	SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_CHARBASEINDEX, 0);
+	SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_MAPBASEINDEX, 13);
     FillBgTilemapBufferRect(AREA_LIST_WINDOW_BG, 0, 0, 0, 32, 32, 0);
     CopyBgTilemapBufferToVram(AREA_LIST_WINDOW_BG);
-
-    // La ventana de 30x20 pisó la charbase 3 del mapa (600 tiles > 512)
-    // Recargar solo los tiles del mapa, sin Alloc
-    {
-        enum RegionMapType regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
-        void *tilemap;
-        DecompressAndCopyTileDataToVram(3, gRegionMapInfos[regionMapType].dexMapGfx, 0, 0, 0);
-        tilemap = DecompressAndCopyTileDataToVram(3, gRegionMapInfos[regionMapType].dexMapTilemap, 0, 0, 1);
-        (void)tilemap;
-        CpuCopy32(gRegionMapInfos[regionMapType].dexMapPalette, &gPlttBufferUnfaded[BG_PLTT_ID(7)], gRegionMapInfos[regionMapType].dexMapPaletteSize);
-    }
-    // La ventana también pisó la charbase 2 del glow, recargarlo
-    ResetDrawAreaGlowState();
-    while (DrawAreaGlow());
 
     // Restaurar callback del player icon
     if (sAreaListPlayerIconSprite != NULL && sAreaListPlayerIconCallback != NULL)
@@ -1055,6 +1112,7 @@ static void HideAreaLocationList(void)
         if (gSprites[i].inUse)
             gSprites[i].invisible = FALSE;
     }
+
 }
 
 static void Task_HandlePokedexAreaScreenInput(u8 taskId)
@@ -1072,16 +1130,23 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         break;
     case 1:
 	    if (JOY_NEW(A_BUTTON))
-        {
-            if (sPokedexAreaScreen->showingList)
-                HideAreaLocationList();
-            else
-                ShowAreaLocationList();
-            PlaySE(SE_DEX_PAGE);
-            // No avanzamos de state, quedamos en la misma pantalla
-            sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
-            return;
-        }
+		{
+			if (sPokedexAreaScreen->showingList)
+			{
+				HideAreaLocationList();
+				gTasks[taskId].data[1] = 3;
+				sPokedexAreaScreen->areaState = DEX_UPDATE_AREA_SCREEN;
+				PlaySE(SE_DEX_PAGE);
+				break;
+			}
+			else
+			{
+				ShowAreaLocationList();
+				PlaySE(SE_DEX_PAGE);
+				sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
+				return;
+			}
+		}
         else if (sPokedexAreaScreen->showingList)
         {
             // En lista: UP/DOWN scrollean, B vuelve a mapa, LEFT/RIGHT salen
@@ -1100,23 +1165,31 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             else if (JOY_NEW(B_BUTTON))
             {
                 HideAreaLocationList();
-                PlaySE(SE_DEX_PAGE);
+				gTasks[taskId].data[1] = 3;
+				sPokedexAreaScreen->areaState = DEX_UPDATE_AREA_SCREEN;
+				PlaySE(SE_DEX_PAGE);
+				break;
             }
-            else if (JOY_NEW(DPAD_LEFT) || (JOY_NEW(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
-            {
-                gTasks[taskId].data[1] = 1;
-                PlaySE(SE_DEX_PAGE);
-            }
-            else if (JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR))
-            {
-                if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sPokedexAreaScreen->species), FLAG_GET_CAUGHT))
-                {
-                    PlaySE(SE_FAILURE);
-                    return;
-                }
-                gTasks[taskId].data[1] = 2;
-                PlaySE(SE_DEX_PAGE);
-            }
+            else if ((JOY_NEW(DPAD_LEFT) || (JOY_NEW(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)) && OW_TIME_OF_DAY_ENCOUNTERS)
+			{
+				gAreaTimeOfDay = TryDecrementTimeOfDay(gAreaTimeOfDay);
+				// Reconstruir lista para la nueva hora
+				FindMapsWithMon(sPokedexAreaScreen->species);
+				BuildAreaLocationList();
+				DrawAreaLocationList();
+				ShowEncounterInfoLabelForList();
+				PlaySE(SE_DEX_PAGE);
+			}
+			else if ((JOY_NEW(DPAD_RIGHT) || (JOY_NEW(R_BUTTON) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_LR)) && OW_TIME_OF_DAY_ENCOUNTERS)
+			{
+				gAreaTimeOfDay = TryIncrementTimeOfDay(gAreaTimeOfDay);
+				// Reconstruir lista para la nueva hora
+				FindMapsWithMon(sPokedexAreaScreen->species);
+				BuildAreaLocationList();
+				DrawAreaLocationList();
+				ShowEncounterInfoLabelForList();
+				PlaySE(SE_DEX_PAGE);
+			}
             else
             {
                 sPokedexAreaScreen->areaState = DEX_SHOW_AREA_SCREEN;
@@ -1177,12 +1250,13 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         if (gPaletteFade.active)
             return;
         DestroyAreaScreenSprites();
-        if (OW_TIME_OF_DAY_ENCOUNTERS)
-        {
-            ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);
-            ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
-            RemoveAllWindowsOnBg(LABEL_WINDOW_BG);
-        }
+		if (OW_TIME_OF_DAY_ENCOUNTERS)
+		{
+			ClearAreaWindowLabel(DEX_AREA_LABEL_TIME_OF_DAY);
+			ClearAreaWindowLabel(DEX_AREA_LABEL_AREA_UNKNOWN);
+			ClearAreaWindowLabel(DEX_AREA_LABEL_LIST_TOGGLE);
+			RemoveAllWindowsOnBg(LABEL_WINDOW_BG);
+		}
 
         sPokedexAreaScreen->screenSwitchState[0] = gTasks[taskId].data[1];
         ResetPokedexAreaMapBg();
