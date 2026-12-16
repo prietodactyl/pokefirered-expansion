@@ -67,7 +67,7 @@
 #define NUM_LABEL_WINDOWS 3
 
 #define AREA_LIST_WINDOW_BG 0
-#define AREA_LIST_VISIBLE_COUNT 9
+#define AREA_LIST_VISIBLE_COUNT 12
 #define AREA_LIST_WINDOW_ID_UNUSED 0xFF
 
 enum PokedexAreaLabels
@@ -82,6 +82,36 @@ struct OverworldArea
     u8 mapGroup;
     u8 mapNum;
     mapsec_u16_t regionMapSectionId;
+};
+
+enum AreaEncounterType
+{
+    AREA_ENC_LAND,
+    AREA_ENC_WATER,
+    AREA_ENC_FISHING,
+    AREA_ENC_ROCK_SMASH,
+    AREA_ENC_COUNT
+};
+
+enum AreaFishingRod
+{
+    AREA_FISH_ROD_NONE,
+    AREA_FISH_ROD_OLD,
+    AREA_FISH_ROD_GOOD,
+    AREA_FISH_ROD_SUPER,
+};
+
+struct AreaListRow
+{
+    bool8 isHeader;
+    bool8 isSubHeader;
+    bool8 isBlank; // <-- nuevo, fila vacía entre GRASS / SURF / FISHING / ROCK
+    u8 encounterType;
+    u8 rod;
+    mapsec_u16_t mapSecId;
+    u8 minLevel;
+    u8 maxLevel;
+    u8 chance;
 };
 
 struct
@@ -102,7 +132,7 @@ struct
     /*0x61C*/ u16 areaShadeBldArgHi;
     /*0x61E*/ bool8 showingMarkers;
     /*0x61F*/ u8 markerFlashCounter;
-    /*0x620*/ mapsec_u16_t specialAreaRegionMapSectionIds[MAX_AREA_MARKERS];
+    /*0x620*/ struct OverworldArea specialAreas[MAX_AREA_MARKERS];
     /*0x660*/ struct Sprite *areaMarkerSprites[MAX_AREA_MARKERS];
     /*0x6E0*/ u16 numAreaMarkerSprites;
     /*0x6E2*/ u16 alteringCaveCounter;
@@ -120,7 +150,7 @@ struct
     /*0xFCC*/ u8 listWindowId;
     /*0xFCD*/ bool8 listWindowActive;
     /*0xFCE*/ u8 paddingList[2];
-    /*0xFD0*/ mapsec_u16_t listMapSecs[MAX_AREA_HIGHLIGHTS + MAX_AREA_MARKERS];
+    /*0xFD0*/ struct AreaListRow listRows[(MAX_AREA_HIGHLIGHTS + MAX_AREA_MARKERS) * 3 + 8];
 } static EWRAM_DATA *sPokedexAreaScreen = NULL;
 
 EWRAM_DATA u8 gAreaTimeOfDay = 0;
@@ -157,6 +187,16 @@ bool32 ShouldShowAreaUnknownLabel(void);
 static const u8 sText_AreaLocationList_Title[] = _("AREA");
 static const u8 sText_AreaLocationList_Unknown[] = _("Area Unknown");
 static const u8 sText_AreaLocationList_Dash[] = _("-");
+static const u8 sText_AreaLocationList_GrassHeader[] = _("GRASS:");
+static const u8 sText_AreaLocationList_SurfHeader[] = _("SURF:");
+static const u8 sText_AreaLocationList_FishingHeader[] = _("FISHING:");
+static const u8 sText_AreaLocationList_RockSmashHeader[] = _("ROCK SMASH:");
+static const u8 sText_AreaLocationList_OldRod[] = _("Old Rod");
+static const u8 sText_AreaLocationList_GoodRod[] = _("Good Rod");
+static const u8 sText_AreaLocationList_SuperRod[] = _("Super Rod");
+static const u8 sText_AreaLocationList_Space[] = _(" ");
+static const u8 sText_AreaLocationList_Lvl[] = _("Lvl ");
+static const u8 sText_AreaLocationList_Percent[] = _("%");
 
 static const u32 sAreaGlow_Pal[] = INCBIN_U32("graphics/pokedex/emerald/area_glow.gbapal");
 static const u32 sAreaGlow_Gfx[] = INCBIN_U32("graphics/pokedex/emerald/area_glow.4bpp.smol");
@@ -420,32 +460,17 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
         mapsec_u16_t regionMapSectionId = GetRegionMapSectionId(mapGroup, mapNum);
         if (regionMapSectionId < MAPSEC_NONE)
         {
-            // Don't highlight the area if it's a moving area (Marine/Terra Cave)
-            // for (i = 0; i < ARRAY_COUNT(sMovingRegionMapSections); i++)
-            // {
-            //     if (regionMapSectionId == sMovingRegionMapSections[i])
-            //         return;
-            // }
-
-            // // Don't highlight the area if it's an undiscovered landmark (e.g. Sky Pillar)
-            // for (i = 0; sLandmarkData[i] != MAPSEC_NONE; i++)
-            // {
-            //     if (regionMapSectionId == sLandmarkData[i])
-            //         return;
-            // }
-
-            // Check if this special area is already being tracked
+            // Deduplicar por mapGroup+mapNum, no solo por mapSec
             for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
             {
-                if (sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] == regionMapSectionId)
-                    break;
+                if (sPokedexAreaScreen->specialAreas[i].mapGroup == mapGroup
+                 && sPokedexAreaScreen->specialAreas[i].mapNum == mapNum)
+                    return;
             }
-            if (i == sPokedexAreaScreen->numSpecialAreas)
-            {
-                // New special area
-                sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] = regionMapSectionId;
-                sPokedexAreaScreen->numSpecialAreas++;
-            }
+            sPokedexAreaScreen->specialAreas[sPokedexAreaScreen->numSpecialAreas].mapGroup = mapGroup;
+            sPokedexAreaScreen->specialAreas[sPokedexAreaScreen->numSpecialAreas].mapNum = mapNum;
+            sPokedexAreaScreen->specialAreas[sPokedexAreaScreen->numSpecialAreas].regionMapSectionId = regionMapSectionId;
+            sPokedexAreaScreen->numSpecialAreas++;
         }
     }
 }
@@ -950,37 +975,186 @@ static const struct WindowTemplate sAreaLocationListWindowTemplate =
     .baseBlock = 0x000,
 };
 
+static const u8 sLandWeights[LAND_WILD_COUNT] = {20,20,10,10,10,10,5,5,4,4,1,1};
+static const u8 sWaterWeights[WATER_WILD_COUNT] = {60,30,5,4,1};
+static const u8 sRockWeights[ROCK_WILD_COUNT] = {60,30,5,4,1};
+static const u8 sFishOldWeights[2] = {70,30};
+static const u8 sFishGoodWeights[3] = {60,20,20};
+static const u8 sFishSuperWeights[5] = {40,40,15,4,1};
+
+// Devuelve TRUE si el mon está en ese header + tipo (+ caña si es fishing)
+// y llena min/max/chance
+static bool32 GetMonStatsForHeader(const struct WildEncounterTypes *enc, enum Species species, u8 type, u8 rod, u8 *minLevel, u8 *maxLevel, u8 *chance)
+{
+    const struct WildPokemonInfo *info = NULL;
+    const u8 *weights = NULL;
+    u32 start = 0, count = 0, i;
+    bool32 found = FALSE;
+
+    if (type == AREA_ENC_LAND)
+    {
+        info = enc->landMonsInfo;
+        weights = sLandWeights; count = LAND_WILD_COUNT;
+    }
+    else if (type == AREA_ENC_WATER)
+    {
+        info = enc->waterMonsInfo;
+        weights = sWaterWeights; count = WATER_WILD_COUNT;
+    }
+    else if (type == AREA_ENC_ROCK_SMASH)
+    {
+        info = enc->rockSmashMonsInfo;
+        weights = sRockWeights; count = ROCK_WILD_COUNT;
+    }
+    else if (type == AREA_ENC_FISHING)
+    {
+        info = enc->fishingMonsInfo;
+        if (rod == AREA_FISH_ROD_OLD) { start = 0; count = 2; weights = sFishOldWeights; }
+        else if (rod == AREA_FISH_ROD_GOOD) { start = 2; count = 3; weights = sFishGoodWeights; }
+        else if (rod == AREA_FISH_ROD_SUPER) { start = 5; count = 5; weights = sFishSuperWeights; }
+        else return FALSE;
+    }
+    else return FALSE;
+
+    if (info == NULL || info->wildPokemon == NULL)
+        return FALSE;
+
+    *minLevel = 100;
+    *maxLevel = 0;
+    *chance = 0;
+
+    for (i = 0; i < count; i++)
+    {
+        const struct WildPokemon *mon = &info->wildPokemon[start + i];
+        if (mon->species == species)
+        {
+            found = TRUE;
+            if (mon->minLevel < *minLevel) *minLevel = mon->minLevel;
+            if (mon->maxLevel > *maxLevel) *maxLevel = mon->maxLevel;
+            *chance += weights[i];
+        }
+    }
+    return found;
+}
+
+// Agrega un entry deduplicando por mapSec+type+rod.
+// Si es el primero del tipo, mete el header. Si es FISHING y el primero de la caña, mete el subheader.
+static void TryAddAreaListEntry(u8 type, u8 rod, mapsec_u16_t mapSecId, u8 minLevel, u8 maxLevel, u8 chance, bool8 *hasAnyForType, bool8 *hasAnyForRod)
+{
+    u16 j;
+
+    // Deduplicar: si ya existe, expandir min/max/chance y no agregar otro
+    for (j = 0; j < sPokedexAreaScreen->listCount; j++)
+    {
+        struct AreaListRow *old = &sPokedexAreaScreen->listRows[j];
+        if (!old->isHeader && !old->isSubHeader && !old->isBlank
+         && old->encounterType == type && old->rod == rod && old->mapSecId == mapSecId)
+        {
+            if (minLevel < old->minLevel) old->minLevel = minLevel;
+            if (maxLevel > old->maxLevel) old->maxLevel = maxLevel;
+            if (chance > old->chance) old->chance = chance;
+            return;
+        }
+    }
+
+    if (!(*hasAnyForType))
+    {
+        // Renglón en blanco entre categorías, no antes de la primera
+        if (sPokedexAreaScreen->listCount > 0)
+        {
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isHeader = FALSE;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isSubHeader = FALSE;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isBlank = TRUE;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].encounterType = type;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].rod = AREA_FISH_ROD_NONE;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].mapSecId = MAPSEC_NONE;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].minLevel = 0;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].maxLevel = 0;
+            sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].chance = 0;
+            sPokedexAreaScreen->listCount++;
+        }
+
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isHeader = TRUE;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isSubHeader = FALSE;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isBlank = FALSE;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].encounterType = type;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].rod = AREA_FISH_ROD_NONE;
+        sPokedexAreaScreen->listCount++;
+        *hasAnyForType = TRUE;
+    }
+
+    if (type == AREA_ENC_FISHING && hasAnyForRod != NULL && !(*hasAnyForRod))
+    {
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isHeader = FALSE;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isSubHeader = TRUE;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isBlank = FALSE;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].encounterType = type;
+        sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].rod = rod;
+        sPokedexAreaScreen->listCount++;
+        *hasAnyForRod = TRUE;
+    }
+
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isHeader = FALSE;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isSubHeader = FALSE;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].isBlank = FALSE;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].encounterType = type;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].rod = rod;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].mapSecId = mapSecId;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].minLevel = minLevel;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].maxLevel = maxLevel;
+    sPokedexAreaScreen->listRows[sPokedexAreaScreen->listCount].chance = chance;
+    sPokedexAreaScreen->listCount++;
+}
+
+// Recorre una lista de OverworldArea (overworld o special) y agrega los entries que tengan al mon
+static void CollectAreaListEntries(struct OverworldArea *areas, u16 count, u8 type, u8 rod, bool8 *hasAnyForType, bool8 *hasAnyForRod)
+{
+    u16 i, h;
+    for (i = 0; i < count; i++)
+    {
+        for (h = 0; gWildMonHeaders[h].mapGroup != MAP_GROUP(MAP_UNDEFINED); h++)
+        {
+            if (gWildMonHeaders[h].mapGroup == areas[i].mapGroup
+             && gWildMonHeaders[h].mapNum == areas[i].mapNum)
+            {
+                u8 minL, maxL, chance;
+                if (GetMonStatsForHeader(&gWildMonHeaders[h].encounterTypes[0][gAreaTimeOfDay], sPokedexAreaScreen->species, type, rod, &minL, &maxL, &chance))
+                {
+                    mapsec_u16_t mapSecId = areas[i].regionMapSectionId;
+                    if (mapSecId < MAPSEC_NONE)
+                        TryAddAreaListEntry(type, rod, mapSecId, minL, maxL, chance, hasAnyForType, hasAnyForRod);
+                }
+                break;
+            }
+        }
+    }
+}
+
 static void BuildAreaLocationList(void)
 {
-    u16 i, j;
-    mapsec_u16_t mapSecId;
-    bool8 found;
-
+    u8 type;
     sPokedexAreaScreen->listCount = 0;
 
-    // Overworld (rutas, ciudades, etc.)
-    for (i = 0; i < sPokedexAreaScreen->numOverworldAreas; i++)
+    for (type = 0; type < AREA_ENC_COUNT; type++)
     {
-        mapSecId = sPokedexAreaScreen->overworldAreasWithMons[i].regionMapSectionId;
-        if (mapSecId >= MAPSEC_NONE)
-            continue;
-        found = FALSE;
-        for (j = 0; j < sPokedexAreaScreen->listCount; j++)
-            if (sPokedexAreaScreen->listMapSecs[j] == mapSecId) { found = TRUE; break; }
-        if (!found)
-            sPokedexAreaScreen->listMapSecs[sPokedexAreaScreen->listCount++] = mapSecId;
-    }
-    // Especiales (cuevas, etc. - markers circulares)
-    for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
-    {
-        mapSecId = sPokedexAreaScreen->specialAreaRegionMapSectionIds[i];
-        if (mapSecId >= MAPSEC_NONE)
-            continue;
-        found = FALSE;
-        for (j = 0; j < sPokedexAreaScreen->listCount; j++)
-            if (sPokedexAreaScreen->listMapSecs[j] == mapSecId) { found = TRUE; break; }
-        if (!found)
-            sPokedexAreaScreen->listMapSecs[sPokedexAreaScreen->listCount++] = mapSecId;
+        bool8 hasAnyForType = FALSE;
+
+        if (type == AREA_ENC_FISHING)
+        {
+            static const u8 sRods[3] = {AREA_FISH_ROD_OLD, AREA_FISH_ROD_GOOD, AREA_FISH_ROD_SUPER};
+            u8 r;
+            for (r = 0; r < 3; r++)
+            {
+                bool8 hasAnyForRod = FALSE;
+                CollectAreaListEntries(sPokedexAreaScreen->overworldAreasWithMons, sPokedexAreaScreen->numOverworldAreas, type, sRods[r], &hasAnyForType, &hasAnyForRod);
+                CollectAreaListEntries(sPokedexAreaScreen->specialAreas, sPokedexAreaScreen->numSpecialAreas, type, sRods[r], &hasAnyForType, &hasAnyForRod);
+            }
+        }
+        else
+        {
+            CollectAreaListEntries(sPokedexAreaScreen->overworldAreasWithMons, sPokedexAreaScreen->numOverworldAreas, type, AREA_FISH_ROD_NONE, &hasAnyForType, NULL);
+            CollectAreaListEntries(sPokedexAreaScreen->specialAreas, sPokedexAreaScreen->numSpecialAreas, type, AREA_FISH_ROD_NONE, &hasAnyForType, NULL);
+        }
     }
     sPokedexAreaScreen->listScroll = 0;
 }
@@ -990,17 +1164,17 @@ static void DrawAreaLocationList(void)
     u16 i;
     u8 y;
     const u8 *name;
+    const u8 *header;
 
     if (!sPokedexAreaScreen->listWindowActive)
         return;
 
     FillWindowPixelBuffer(sPokedexAreaScreen->listWindowId, PIXEL_FILL(1));
-    // Título
-    AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, 20, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Title);
-    // Si no hay nada
+
+    // Sin título AREA, la lista arranca más arriba
     if (sPokedexAreaScreen->listCount == 0)
     {
-        AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, 36, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Unknown);
+        AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, 20, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Unknown);
     }
     else
     {
@@ -1008,11 +1182,82 @@ static void DrawAreaLocationList(void)
         {
             if (sPokedexAreaScreen->listScroll + i >= sPokedexAreaScreen->listCount)
                 break;
-            name = gRegionMapEntries[sPokedexAreaScreen->listMapSecs[sPokedexAreaScreen->listScroll + i]].name;
-            y = 36 + i * 10;
-            // Bullets simples: "-" + nombre
-            AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Dash);
-            AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 14, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, name);
+
+            y = 4 + i * 10;
+            struct AreaListRow *row = &sPokedexAreaScreen->listRows[sPokedexAreaScreen->listScroll + i];
+
+            if (row->isBlank)
+            {
+                // Renglón en blanco entre categorías, no dibuja nada
+                // pero sí ocupa su lugar en el scroll
+                continue;
+            }
+
+            if (row->isHeader)
+            {
+                // GRASS: / SURF: / FISHING: / ROCK SMASH: - igual que antes
+                if (row->encounterType == AREA_ENC_WATER)
+                    header = sText_AreaLocationList_SurfHeader;
+                else if (row->encounterType == AREA_ENC_FISHING)
+                    header = sText_AreaLocationList_FishingHeader;
+                else if (row->encounterType == AREA_ENC_ROCK_SMASH)
+                    header = sText_AreaLocationList_RockSmashHeader;
+                else
+                    header = sText_AreaLocationList_GrassHeader;
+
+                AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, header);
+            }
+            else if (row->isSubHeader)
+            {
+                // Old Rod / Good Rod / Super Rod - con indent
+                if (row->rod == AREA_FISH_ROD_OLD)
+                    header = sText_AreaLocationList_OldRod;
+                else if (row->rod == AREA_FISH_ROD_GOOD)
+                    header = sText_AreaLocationList_GoodRod;
+                else
+                    header = sText_AreaLocationList_SuperRod;
+
+                AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 14, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, header);
+            }
+            else
+            {
+                // Entry: "- Route 24 - Lvl 5 - 70%" o "- Route 24 - Lvl 5-10 - 40%"
+                // Especiales sin stats: solo "- Name"
+                if (row->chance == 0 && row->minLevel == 0)
+                {
+                    name = gRegionMapEntries[row->mapSecId].name;
+                    AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, sText_AreaLocationList_Dash);
+                    AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 14, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, name);
+                }
+                else
+                {
+                    // Armar string en charBuffer: "- {name} - Lvl X - Y%" / "- {name} - Lvl X-Y - Z%"
+                    u8 *buf = sPokedexAreaScreen->charBuffer;
+                    StringCopy(buf, sText_AreaLocationList_Dash);
+                    StringAppend(buf, sText_AreaLocationList_Space);
+                    StringAppend(buf, gRegionMapEntries[row->mapSecId].name);
+                    StringAppend(buf, sText_AreaLocationList_Space);
+                    StringAppend(buf, sText_AreaLocationList_Dash);
+                    StringAppend(buf, sText_AreaLocationList_Space);
+                    StringAppend(buf, sText_AreaLocationList_Lvl);
+                    ConvertIntToDecimalStringN(gStringVar1, row->minLevel, STR_CONV_MODE_LEFT_ALIGN, 2);
+                    StringAppend(buf, gStringVar1);
+                    if (row->minLevel != row->maxLevel)
+                    {
+                        StringAppend(buf, sText_AreaLocationList_Dash);
+                        ConvertIntToDecimalStringN(gStringVar1, row->maxLevel, STR_CONV_MODE_LEFT_ALIGN, 2);
+                        StringAppend(buf, gStringVar1);
+                    }
+                    StringAppend(buf, sText_AreaLocationList_Space);
+                    StringAppend(buf, sText_AreaLocationList_Dash);
+                    StringAppend(buf, sText_AreaLocationList_Space);
+                    ConvertIntToDecimalStringN(gStringVar1, row->chance, STR_CONV_MODE_LEFT_ALIGN, 3);
+                    StringAppend(buf, gStringVar1);
+                    StringAppend(buf, sText_AreaLocationList_Percent);
+
+                    AddTextPrinterParameterized4(sPokedexAreaScreen->listWindowId, FONT_NORMAL, 4, y, 0, 0, sFontColor_AreaList, TEXT_SKIP_DRAW, buf);
+                }
+            }
         }
     }
     PutWindowTilemap(sPokedexAreaScreen->listWindowId);
@@ -1029,12 +1274,10 @@ static void ShowAreaLocationList(void)
     // Configurar BG0 para ventanas, estaba sin usar en Area
 	SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(15) | BGCNT_16COLOR | BGCNT_TXT256x256);
     SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_CHARBASEINDEX, 2);
-    SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_MAPBASEINDEX, 15);
+    SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_MAPBASEINDEX, 31);
     SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_PALETTEMODE, 0);
     // Paleta de ventanas estándar en la 15, para que 1=blanco, 2=negro
     LoadPalette(sAreaListWindowPalette, BG_PLTT_ID(15), sizeof(sAreaListWindowPalette));
-    FillBgTilemapBufferRect(AREA_LIST_WINDOW_BG, 0, 0, 0, 32, 32, 0);
-    CopyBgTilemapBufferToVram(AREA_LIST_WINDOW_BG);
 
     // Ocultar markers + player icon + Area Unknown (son sprites, no BGs)
     for (u16 i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
@@ -1087,11 +1330,6 @@ static void HideAreaLocationList(void)
 		ShowAreaUnknownLabel();
 	ShowListToggleLabel(FALSE);
     HideBg(AREA_LIST_WINDOW_BG);
-	SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(13) | BGCNT_16COLOR | BGCNT_TXT256x256);
-	SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_CHARBASEINDEX, 0);
-	SetBgAttribute(AREA_LIST_WINDOW_BG, BG_ATTR_MAPBASEINDEX, 13);
-    FillBgTilemapBufferRect(AREA_LIST_WINDOW_BG, 0, 0, 0, 32, 32, 0);
-    CopyBgTilemapBufferToVram(AREA_LIST_WINDOW_BG);
 
     // Restaurar callback del player icon
     if (sAreaListPlayerIconSprite != NULL && sAreaListPlayerIconCallback != NULL)
@@ -1103,6 +1341,9 @@ static void HideAreaLocationList(void)
     }
     ShowBg(3);
     ShowBg(2);
+	ResetDrawAreaGlowState();
+	while (DrawAreaGlow())
+		;
     // Restaurar sprites
     for (u16 i = 0; i < sPokedexAreaScreen->numAreaMarkerSprites; i++)
         if (sPokedexAreaScreen->areaMarkerSprites[i])
@@ -1134,7 +1375,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
 			if (sPokedexAreaScreen->showingList)
 			{
 				HideAreaLocationList();
-				gTasks[taskId].data[1] = 3;
+				gTasks[taskId].data[1] = 0;
 				sPokedexAreaScreen->areaState = DEX_UPDATE_AREA_SCREEN;
 				PlaySE(SE_DEX_PAGE);
 				break;
@@ -1165,7 +1406,7 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
             else if (JOY_NEW(B_BUTTON))
             {
                 HideAreaLocationList();
-				gTasks[taskId].data[1] = 3;
+				gTasks[taskId].data[1] = 0;
 				sPokedexAreaScreen->areaState = DEX_UPDATE_AREA_SCREEN;
 				PlaySE(SE_DEX_PAGE);
 				break;
@@ -1243,9 +1484,16 @@ static void Task_HandlePokedexAreaScreenInput(u8 taskId)
         }
         break;
     case 2:
-        if (sPokedexAreaScreen->areaState != DEX_UPDATE_AREA_SCREEN)
-            BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 16, RGB_BLACK);
-        break;
+		if (gTasks[taskId].data[1] == 0)
+		{
+			// Salimos de la lista, no hay que reconstruir nada, el mapa ya está abajo
+			// Volver a case 1: tState = 0 porque abajo hace tState++
+			gTasks[taskId].tState = 0;
+			break;
+		}
+		if (sPokedexAreaScreen->areaState != DEX_UPDATE_AREA_SCREEN)
+			BeginNormalPaletteFade(PALETTES_ALL & ~(0x14), 0, 0, 16, RGB_BLACK);
+		break;
     case 3:
         if (gPaletteFade.active)
             return;
@@ -1295,7 +1543,7 @@ static void CreateAreaMarkerSprites(void)
     numSprites = 0;
     for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
     {
-        mapSecId = sPokedexAreaScreen->specialAreaRegionMapSectionIds[i];
+        mapSecId = sPokedexAreaScreen->specialAreas[i].regionMapSectionId;
         x = 8 * (gRegionMapEntries[mapSecId].x + 1) + 4;
         y = 8 * (gRegionMapEntries[mapSecId].y) + 28;
         x += 4 * (gRegionMapEntries[mapSecId].width - 1);
