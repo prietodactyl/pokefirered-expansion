@@ -1635,10 +1635,6 @@ static void BufferMonInfo(void)
     else
         StringCopy(sMonSummaryScreen->genderSymbolStrBuf, gText_EmptyString);
 
-    if (dexNum == SPECIES_NIDORAN_M || dexNum == SPECIES_NIDORAN_F)
-        if (StringCompare(sMonSummaryScreen->nicknameStrBuf, gSpeciesInfo[dexNum].speciesName) == 0)
-            StringCopy(sMonSummaryScreen->genderSymbolStrBuf, gText_EmptyString);
-
     GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_OT_NAME, tempStr);
     StringCopyN_Multibyte(sMonSummaryScreen->otNameStrBuf, tempStr, PLAYER_NAME_LENGTH);
 

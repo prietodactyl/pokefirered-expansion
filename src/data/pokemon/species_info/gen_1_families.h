@@ -4516,7 +4516,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .abilities = { ABILITY_POISON_POINT, ABILITY_NONE, ABILITY_HUSTLE },
     #endif
         .bodyColor = BODY_COLOR_BLUE,
-        .speciesName = _("Nidoran♀"),
+        .speciesName = _("Nidoran"),
         .cryId = CRY_NIDORAN_F,
         .natDexNum = NATIONAL_DEX_NIDORAN_F,
         .categoryName = _("Poison Pin"),
@@ -4572,6 +4572,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sNidoranFTeachableLearnset,
         .eggMoveLearnset = sNidoranFEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_NIDORINA}),
+		.formSpeciesIdTable = sNidoranFormSpeciesIdTable,
     },
 
     [SPECIES_NIDORINA] =
@@ -4746,9 +4747,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .abilities = { ABILITY_POISON_POINT, ABILITY_NONE, ABILITY_HUSTLE },
     #endif
         .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Nidoran♂"),
+        .speciesName = _("Nidoran"),
         .cryId = CRY_NIDORAN_M,
-        .natDexNum = NATIONAL_DEX_NIDORAN_M,
+        .natDexNum = NATIONAL_DEX_NIDORAN_F,
         .categoryName = _("Poison Pin"),
         .height = 5,
         .weight = 90,
@@ -4795,6 +4796,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sNidoranMTeachableLearnset,
         .eggMoveLearnset = sNidoranMEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_NIDORINO}),
+		.formSpeciesIdTable = sNidoranFormSpeciesIdTable,
     },
 
     [SPECIES_NIDORINO] =

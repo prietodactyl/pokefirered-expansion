@@ -1055,10 +1055,8 @@ static void HallOfFame_PrintMonInfo(struct HallofFameMon* currMon, u8 unused1, u
         text[0] = CHAR_SLASH;
         stringPtr = StringCopy(text + 1, gSpeciesInfo[currMon->species].speciesName);
 
-        if (currMon->species == SPECIES_NIDORAN_M || currMon->species == SPECIES_NIDORAN_F)
-            gender = MON_GENDERLESS;
-        else
-            gender = GetGenderFromSpeciesAndPersonality(currMon->species, currMon->personality);
+        gender = GetGenderFromSpeciesAndPersonality(currMon->species, currMon->personality);
+		
         switch (gender)
         {
         case MON_MALE:

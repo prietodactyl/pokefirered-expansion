@@ -6712,9 +6712,6 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
     }
     else
     {
-        if (gStorage->displayMonSpecies == SPECIES_NIDORAN_F || gStorage->displayMonSpecies == SPECIES_NIDORAN_M)
-            gender = MON_GENDERLESS;
-
         // Buffer nickname
         StringCopyPadded(gStorage->displayMonNameText, gStorage->displayMonNickname, CHAR_SPACE, 5);
 

@@ -35,7 +35,7 @@ static const struct InGameTrade sInGameTrades[] = {
     {
 #if defined(FIRERED)
         .nickname = _("Ms. Nido"),
-        .species = SPECIES_NIDORAN_F,
+        .species = SPECIES_RATTATA,
         .ivs = {22, 18, 25, 19, 15, 22},
         .abilityNum = 0,
         .otId = 63184,
@@ -46,10 +46,10 @@ static const struct InGameTrade sInGameTrades[] = {
         .otName = _("Saige"),
         .otGender = FEMALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_NIDORAN_M
+        .requestedSpecies = SPECIES_RATTATA
 #elif defined(LEAFGREEN)
         .nickname = _("Mr. Nido"),
-        .species = SPECIES_NIDORAN_M,
+        .species = SPECIES_RATTATA,
         .ivs = {19, 25, 18, 22, 22, 15},
         .abilityNum = 0,
         .otId = 63184,
@@ -60,7 +60,7 @@ static const struct InGameTrade sInGameTrades[] = {
         .otName = _("Saige"),
         .otGender = FEMALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_NIDORAN_F
+        .requestedSpecies = SPECIES_RATTATA
 #endif
     },
     [INGAME_TRADE_FARFETCHD] =

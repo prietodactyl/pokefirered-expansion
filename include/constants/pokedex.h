@@ -1040,6 +1040,8 @@ enum NationalDexOrder
     NATIONAL_DEX_END
 };
 
+//  F(NIDORAN_M) \ was taken out of the list so Nidoran is taken as one species.
+
 #if P_NEW_EVOS_IN_REGIONAL_DEX
 #define KANTO_DEX_IF(config, ...) CAT(KANTO_DEX_IF_, config)(__VA_ARGS__)
 #define KANTO_DEX_IF_0(...)
@@ -1081,7 +1083,6 @@ enum NationalDexOrder
     F(NIDORAN_F) \
     F(NIDORINA) \
     F(NIDOQUEEN) \
-    F(NIDORAN_M) \
     F(NIDORINO) \
     F(NIDOKING) \
     KANTO_DEX_IF(P_GEN_2_CROSS_EVOS, F(CLEFFA)) \

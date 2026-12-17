@@ -11290,7 +11290,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -11444,7 +11444,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -11598,7 +11598,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -11752,7 +11752,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -11906,7 +11906,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -12060,7 +12060,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -12214,7 +12214,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -12368,7 +12368,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 24,
@@ -12517,7 +12517,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -12547,7 +12547,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -12671,7 +12671,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -12701,7 +12701,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -12825,7 +12825,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -12855,7 +12855,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -12979,7 +12979,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -13009,7 +13009,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -13133,7 +13133,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -13163,7 +13163,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -13287,7 +13287,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -13317,7 +13317,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -13441,7 +13441,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -13471,7 +13471,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -13595,7 +13595,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 26,
@@ -13625,7 +13625,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -13754,7 +13754,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -13908,7 +13908,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14062,7 +14062,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14216,7 +14216,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14370,7 +14370,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14524,7 +14524,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14678,7 +14678,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14832,7 +14832,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -14986,7 +14986,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15011,7 +15011,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -15140,7 +15140,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15165,7 +15165,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -15294,7 +15294,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15319,7 +15319,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -15448,7 +15448,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15473,7 +15473,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -15602,7 +15602,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15627,7 +15627,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -15756,7 +15756,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15781,7 +15781,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -15910,7 +15910,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -15935,7 +15935,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -16064,7 +16064,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 25,
@@ -16089,7 +16089,7 @@
               {
                 "min_level": 30,
                 "max_level": 30,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 32,
@@ -66633,7 +66633,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66653,7 +66653,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -66663,7 +66663,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66702,7 +66702,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66722,7 +66722,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -66732,7 +66732,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66771,7 +66771,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66791,7 +66791,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -66801,7 +66801,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66820,22 +66820,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_SPEAROW"
-              },
-              {
-                "min_level": 6,
-                "max_level": 6,
-                "species": "SPECIES_PIDGEY"
-              },
-              {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_SPEAROW"
-              },
-              {
-                "min_level": 7,
-                "max_level": 7,
-                "species": "SPECIES_MANKEY"
+                "species": "SPECIES_NIDORAN_F"
               },
               {
                 "min_level": 6,
@@ -66845,7 +66830,22 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_PIDGEY"
+                "species": "SPECIES_SANDSHREW_ALOLA"
+              },
+              {
+                "min_level": 7,
+                "max_level": 7,
+                "species": "SPECIES_SANDSHREW_ALOLA"
+              },
+              {
+                "min_level": 6,
+                "max_level": 6,
+                "species": "SPECIES_SANDSHREW_ALOLA"
+              },
+              {
+                "min_level": 7,
+                "max_level": 7,
+                "species": "SPECIES_SANDSHREW_ALOLA"
               },
               {
                 "min_level": 8,
@@ -66860,7 +66860,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -66870,7 +66870,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66909,7 +66909,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66929,7 +66929,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -66939,7 +66939,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66978,7 +66978,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -66998,7 +66998,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -67008,7 +67008,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -67047,7 +67047,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -67067,7 +67067,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -67077,7 +67077,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -67116,7 +67116,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,
@@ -67136,7 +67136,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_NIDORAN_F"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 5,
@@ -67146,7 +67146,7 @@
               {
                 "min_level": 6,
                 "max_level": 6,
-                "species": "SPECIES_NIDORAN_M"
+                "species": "SPECIES_RATTATA"
               },
               {
                 "min_level": 7,

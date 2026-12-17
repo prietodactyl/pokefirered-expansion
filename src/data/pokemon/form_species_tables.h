@@ -154,6 +154,14 @@ static const u16 sSandslashFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_SANDSHREW
 
+#if P_FAMILY_NIDORAN
+static const u16 sNidoranFormSpeciesIdTable[] = {
+    SPECIES_NIDORAN_F,
+    SPECIES_NIDORAN_M,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_NIDORAN
+
 #if P_FAMILY_CLEFAIRY
 static const u16 sClefableFormSpeciesIdTable[] = {
     SPECIES_CLEFABLE,

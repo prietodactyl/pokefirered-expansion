@@ -2587,8 +2587,6 @@ static void DisplayPartyPokemonGender(u8 gender, enum Species species, u8 *nickn
 
     if (species == SPECIES_NONE)
         return;
-    if ((species == SPECIES_NIDORAN_M || species == SPECIES_NIDORAN_F) && StringCompare(nickname, GetSpeciesName(species)) == 0)
-        return;
     switch (gender)
     {
     case MON_MALE:

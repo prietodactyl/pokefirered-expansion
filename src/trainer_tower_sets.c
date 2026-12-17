@@ -5621,7 +5621,7 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused1 = {
 					.friendship = 255
 				},
 				{
-					.species = SPECIES_NIDORAN_F,
+					.species = SPECIES_RATTATA,
 					.heldItem = ITEM_POISON_BARB,
 					.moves = {MOVE_WATER_PULSE, MOVE_SLUDGE_BOMB, MOVE_CRUNCH, MOVE_DIG},
 					.hpEV = 110,
@@ -5786,7 +5786,7 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Double_Unused1 = {
 					.friendship = 255
 				},
 				{
-					.species = SPECIES_NIDORAN_M,
+					.species = SPECIES_RATTATA,
 					.heldItem = ITEM_FOCUS_BAND,
 					.moves = {MOVE_WATER_PULSE, MOVE_SLUDGE_BOMB, MOVE_HORN_DRILL, MOVE_DIG},
 					.hpEV = 110,
@@ -8613,7 +8613,7 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_5 = {
 					.friendship = 255
 				},
 				{
-					.species = SPECIES_NIDORAN_F,
+					.species = SPECIES_RATTATA,
 					.heldItem = ITEM_SITRUS_BERRY,
 					.moves = {MOVE_CRUNCH, MOVE_DIG, MOVE_FLATTER, MOVE_ATTRACT},
 					.hpEV = 0,
@@ -8635,7 +8635,7 @@ static const struct TrainerTowerFloor sTrainerTowerFloor_Knockout_5 = {
 					.friendship = 255
 				},
 				{
-					.species = SPECIES_NIDORAN_M,
+					.species = SPECIES_RATTATA,
 					.heldItem = ITEM_SITRUS_BERRY,
 					.moves = {MOVE_HORN_DRILL, MOVE_SLUDGE_BOMB, MOVE_FLATTER, MOVE_ATTRACT},
 					.hpEV = 0,
