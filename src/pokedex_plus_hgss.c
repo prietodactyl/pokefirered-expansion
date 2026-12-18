@@ -205,6 +205,11 @@ static const u8 sText_Stats_eggGroup_NO_EGGS_DISCOVERED[] = _("---");
 static const u8 sText_Stats_eggGroup_UNKNOWN[] = _("???");
 static const u8 sText_Dex_SEEN[] = _("Seen");
 static const u8 sText_Dex_OWN[] = _("Own");
+static const u8 sText_Info_Shiny[] = _("{A_BUTTON}Shiny");
+static const u8 sText_Info_Gender[] = _("{SELECT_BUTTON}Gender");
+static const u8 sText_Info_Forms[] = _("{START_BUTTON}Forms");
+static const u8 sText_MaleSymbol[] = _("{COLOR DYNAMIC_COLOR4}♂");
+static const u8 sText_FemaleSymbol[] = _("{COLOR DYNAMIC_COLOR1}♀");
 
 static const u8 sText_EVO_Buttons[] = _("{DPAD_UPDOWN}Evos  {A_BUTTON}Check");
 static const u8 sText_EVO_Buttons_Decapped[] = _("{DPAD_UPDOWN}Evos  {A_BUTTON}Check");
@@ -274,6 +279,8 @@ static const u32 sPokedexPlusHGSS_ScreenCry_Tilemap[] = INCBIN_U32("graphics/pok
 static const u32 sPokedexPlusHGSS_ScreenSize_Tilemap[] = INCBIN_U32("graphics/pokedex/hgss/tilemap_size_screen.bin.smolTM");
 static const u32 sPokedexPlusHGSS_ScreenSearchKanto_Tilemap[] = INCBIN_U32("graphics/pokedex/hgss/tilemap_search_screen_hoenn.bin.smolTM");
 static const u32 sPokedexPlusHGSS_ScreenSearchNational_Tilemap[] = INCBIN_U32("graphics/pokedex/hgss/tilemap_search_screen_national.bin.smolTM");
+static u32 GetPokedexMonPersonality(enum Species species);
+static const u8 sStatsPageNavigationTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 
 #define SCROLLING_MON_X 146
 
@@ -429,6 +436,9 @@ struct PokedexView
     struct EvoScreenData sEvoScreenData;
     struct FromScreenData sFormScreenData;
     enum Species formSpecies;
+	bool32 viewerShiny;
+	bool32 viewerFemale;
+	u16 viewerDexNum; // en qué entrada de la Dex estás
     u16 selectedMonSpriteId;
     u16 pokeBallRotationStep;
     u16 pokeBallRotationBackup;
@@ -2130,6 +2140,8 @@ static void ResetPokedexView(struct PokedexView *pokedexView)
     for (i = 0; i < ARRAY_COUNT(pokedexView->unkArr3); i++)
         pokedexView->unkArr3[i] = 0;
     pokedexView->originalSearchSelectionNum = 0;
+	sPokedexView->viewerShiny = FALSE;
+	sPokedexView->viewerFemale = FALSE;
 }
 
 static void VBlankCB_Pokedex(void)
@@ -3762,15 +3774,29 @@ static u8 StartInfoScreenScroll(struct PokedexListItem *item, u8 taskId)
     gTasks[taskId].tMonSpriteDone = FALSE;
     gTasks[taskId].tBgLoaded = FALSE;
     gTasks[taskId].tSkipCry = FALSE;
+
+    // Fix: al cambiar de entrada con UP/DOWN, volver a la forma base
+    // Si no, quedás trabado en Alola porque formSpecies sigue seteado
+    sPokedexView->formSpecies = 0;
+    sPokedexView->viewerShiny = FALSE;
+    sPokedexView->viewerFemale = FALSE;
+    sPokedexView->viewerDexNum = 0;
+
     return taskId;
 }
-
 static void Task_LoadInfoScreen(u8 taskId)
 {
     switch (gMain.state)
     {
     case 0:
     default:
+		if (sPokedexListItem->dexNum != sPokedexView->viewerDexNum)
+		{
+			sPokedexView->formSpecies = 0;
+			sPokedexView->viewerShiny = FALSE;
+			sPokedexView->viewerFemale = FALSE;
+			sPokedexView->viewerDexNum = sPokedexListItem->dexNum;
+		}
         if (!gPaletteFade.active)
         {
             u16 r2;
@@ -3888,10 +3914,33 @@ static void FreeInfoScreenWindowAndBgBuffers(void)
         Free(tilemapBuffer);
 }
 
+static bool32 DexViewer_HasForms(enum Species species)
+{
+    enum Species base = GetFormSpeciesId(species, 0);
+    u16 form1 = GetFormSpeciesId(base, 1);
+    return form1 != FORM_SPECIES_END && form1 != base;
+}
+
+static u32 DexViewer_GetPersonality(enum Species species)
+{
+    // Reemplaza el MALE_PERSONALITY fijo para este visor
+    if (species == SPECIES_UNOWN || species == SPECIES_SPINDA)
+        return GetPokedexMonPersonality(species);
+
+    if (sPokedexView->viewerFemale && SpeciesHasGenderDifferences(species))
+        return 0x00; // hembra para 50/50, para otros ratios ajustar según genderRatio
+    else
+        return 0xFE; // macho, como antes
+}
+
 static void Task_HandleInfoScreenInput(u8 taskId)
 {
     if (gTasks[taskId].tScrolling)
     {
+		sPokedexView->formSpecies = 0;
+        sPokedexView->viewerShiny = FALSE;
+        sPokedexView->viewerFemale = FALSE;
+        sPokedexView->viewerDexNum = 0;
         // Scroll up/down
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_LoadInfoScreenWaitForFade;
@@ -3900,6 +3949,9 @@ static void Task_HandleInfoScreenInput(u8 taskId)
     }
     if (JOY_NEW(B_BUTTON))
     {
+	    sPokedexView->viewerShiny = FALSE;
+		sPokedexView->viewerFemale = FALSE;
+		sPokedexView->viewerDexNum = 0;	
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_ExitInfoScreen;
         PlaySE(SE_PC_OFF);
@@ -3914,7 +3966,55 @@ static void Task_HandleInfoScreenInput(u8 taskId)
         gTasks[taskId].func = Task_SwitchScreensFromInfoScreen;
         PlaySE(SE_PIN);
     }
+	if (JOY_NEW(A_BUTTON))
+	{
+		if (!sPokedexListItem->owned)
+		{
+			PlaySE(SE_FAILURE);
+			return;
+		}
+		sPokedexView->viewerShiny ^= 1;
+		PlaySE(SE_PIN);
+		BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+		gTasks[taskId].func = Task_LoadInfoScreenWaitForFade;
+		return;
+	}
 
+	if (JOY_NEW(SELECT_BUTTON))
+	{
+		enum Species species = NationalPokedexNumToSpeciesHGSS(sPokedexListItem->dexNum);
+		if (!SpeciesHasGenderDifferences(species) || !sPokedexListItem->owned)
+		{
+			PlaySE(SE_FAILURE);
+		}
+		else
+		{
+			sPokedexView->viewerFemale ^= 1;
+			PlaySE(SE_PIN);
+			BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+			gTasks[taskId].func = Task_LoadInfoScreenWaitForFade;
+		}
+		return;
+	}
+
+	if (JOY_NEW(START_BUTTON))
+	{
+		enum Species species = NationalPokedexNumToSpeciesHGSS(sPokedexListItem->dexNum);
+		if (!DexViewer_HasForms(species) || !sPokedexListItem->owned)
+		{
+			PlaySE(SE_FAILURE);
+		}
+		else
+		{
+			// Ir directo a la página de Formas que ya existe
+			sPokedexView->selectedScreen = FORMS_SCREEN;
+			BeginNormalPaletteFade(0xFFFFFFEB, 0, 0, 0x10, RGB_BLACK);
+			sPokedexView->screenSwitchState = 4;
+			gTasks[taskId].func = Task_SwitchScreensFromInfoScreen; // ver paso 5
+			PlaySE(SE_PIN);
+		}
+		return;
+	}
 }
 
 static void Task_SwitchScreensFromInfoScreen(u8 taskId)
@@ -3934,6 +4034,9 @@ static void Task_SwitchScreensFromInfoScreen(u8 taskId)
         case 3:
             gTasks[taskId].func = Task_LoadSizeScreen;
             break;
+        case 4: // <- NUEVO
+            gTasks[taskId].func = Task_LoadFormsScreen;
+            break;
         }
     }
 }
@@ -3951,6 +4054,8 @@ static void Task_ExitInfoScreen(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
+		sPokedexView->viewerShiny = FALSE;
+		sPokedexView->viewerFemale = FALSE;
         FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
@@ -4449,16 +4554,44 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
         category = gText_5MarksPokemon;
     }
     PrintInfoScreenText(category, 123, 31);
-    PrintMonMeasurements(species,owned);
+    PrintMonMeasurements(species, owned);
     if (owned)
         description = GetSpeciesPokedexDescription(species);
     else
         description = sExpandedPlaceholder_PokedexDescription;
     PrintInfoScreenText(description, GetStringCenterAlignXOffset(FONT_NORMAL, description, 0xF0), 93);
-
+	
     //Type Icon(s)
     if (owned)
         PrintCurrentSpeciesTypeInfo(newEntry, species);
+
+    if (owned)
+    {
+		u8 buttonColors[3] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_6};
+		
+		if (SpeciesHasGenderDifferences(species))
+		{
+		    PrintInfoScreenText(sPokedexView->viewerFemale ? sText_FemaleSymbol : sText_MaleSymbol, 8, 18);
+		}
+
+		FillWindowPixelRect(WIN_INFO, 0xFF, 5, 77, 41, 15);
+		FillWindowPixelRect(WIN_INFO, 0x77, 6, 78, 39, 14);
+		AddTextPrinterParameterized3(WIN_INFO, FONT_NORMAL, 8, 77, buttonColors, 0, sText_Info_Shiny);
+
+		if (SpeciesHasGenderDifferences(species))
+		{
+			FillWindowPixelRect(WIN_INFO, 0xFF, 54, 77, 63, 15);
+			FillWindowPixelRect(WIN_INFO, 0x77, 55, 78, 61, 14);
+			AddTextPrinterParameterized3(WIN_INFO, FONT_NORMAL, 56, 77, buttonColors, 0, sText_Info_Gender);
+		}
+
+		if (DexViewer_HasForms(species))
+		{
+			FillWindowPixelRect(WIN_INFO, 0xFF, 54, 16, 57, 15);
+			FillWindowPixelRect(WIN_INFO, 0x77, 55, 16, 55, 14);
+			AddTextPrinterParameterized3(WIN_INFO, FONT_NORMAL, 56, 15, buttonColors, 0, sText_Info_Forms);
+		}
+    }
 }
 
 // Unused in the English version, used to print height/weight in versions which use metric system.
@@ -4554,7 +4687,7 @@ static u32 GetPokedexMonPersonality(enum Species species)
 static u16 CreateMonSpriteFromNationalDexNumberHGSS(u16 nationalNum, s16 x, s16 y, u16 paletteSlot)
 {
     u32 species = NationalPokedexNumToSpeciesHGSS(nationalNum);
-    return CreateMonFrontPicSprite(species, FALSE, GetPokedexMonPersonality(species), x, y, paletteSlot, TAG_NONE);
+    return CreateMonFrontPicSprite(species, sPokedexView->viewerShiny, DexViewer_GetPersonality(species), x, y, paletteSlot, TAG_NONE);
 }
 
 static u16 GetPokemonScaleFromNationalDexNumber(u16 nationalNum)
@@ -4751,7 +4884,6 @@ static void DestroyCategoryIcon(void)
 //*        STATS                     *
 //*                                  *
 //************************************
-static const u8 sStatsPageNavigationTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 
 static void StatsPage_PrintNavigationButtons(void)
 {
@@ -7145,7 +7277,7 @@ static void Task_HandleFormsScreenInput(u8 taskId)
             else
                 sPokedexView->formSpecies = formSpecies;
 
-            sPokedexView->sEvoScreenData.fromEvoPage = TRUE;
+            sPokedexView->sEvoScreenData.fromEvoPage = FALSE;
             sPokedexView->sFormScreenData.inSubmenu = FALSE;
             PlaySE(SE_PIN);
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);

@@ -81,7 +81,7 @@ static const u16 sRaticateFormSpeciesIdTable[] = {
     SPECIES_RATICATE,
 #if P_ALOLAN_FORMS
     SPECIES_RATICATE_ALOLA,
-    SPECIES_RATICATE_ALOLA_TOTEM,
+    //SPECIES_RATICATE_ALOLA_TOTEM,
 #endif
     FORM_SPECIES_END,
 };
@@ -91,7 +91,7 @@ static const u16 sRaticateFormSpeciesIdTable[] = {
 #if P_GEN_2_CROSS_EVOS
 static const u16 sPichuFormSpeciesIdTable[] = {
     SPECIES_PICHU,
-    SPECIES_PICHU_SPIKY_EARED,
+    //SPECIES_PICHU_SPIKY_EARED,
     FORM_SPECIES_END,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -119,7 +119,7 @@ static const u16 sPikachuFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_PIKACHU_GMAX,
 #endif
-    SPECIES_PIKACHU_STARTER,
+    //SPECIES_PIKACHU_STARTER,
     FORM_SPECIES_END,
 };
 
@@ -451,7 +451,7 @@ static const u16 sMarowakFormSpeciesIdTable[] = {
     SPECIES_MAROWAK,
 #if P_ALOLAN_FORMS
     SPECIES_MAROWAK_ALOLA,
-    SPECIES_MAROWAK_ALOLA_TOTEM,
+    // SPECIES_MAROWAK_ALOLA_TOTEM,
 #endif
     FORM_SPECIES_END,
 };
@@ -557,7 +557,7 @@ static const u16 sEeveeFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_EEVEE_GMAX,
 #endif
-    SPECIES_EEVEE_STARTER,
+    // SPECIES_EEVEE_STARTER,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_EEVEE
